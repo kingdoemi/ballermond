@@ -75,6 +75,17 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*9);height:calc(var(--u)*
 #ammo button:disabled img{opacity:.3}
 #acts{display:flex;flex-direction:column;gap:calc(var(--u)*4);width:calc(var(--u)*66)}
 #acts button{flex:1;padding:0}#acts button.on{color:var(--ink);background:var(--gold)}
+#bSuper{position:relative;overflow:hidden;--fill:0%}#bSuper::before{content:"";position:absolute;left:0;bottom:0;height:100%;width:var(--fill);background:#7a3fc0}#bSuper span{position:relative}
+#bSuper.ready{animation:glow 1s steps(4) infinite alternate}#bSuper.on{background:var(--gold)}#bSuper.on::before{display:none}
+@keyframes glow{to{box-shadow:inset 0 0 0 calc(var(--u)*2) var(--gold)}}
+.side{position:relative}.sup{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);bottom:0;height:calc(var(--u)*3);background:var(--ink)}.sup s,.bar s{display:block;height:100%;width:0;background:#b06cff;transition:width .3s}.sup.full s,.bar.full s{background:var(--gold)}
+#superBox{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*6);min-height:0}
+#fund{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12)}#fund span{display:block;margin-bottom:calc(var(--u)*3);white-space:nowrap}
+.bar{display:block;height:calc(var(--u)*10);background:var(--ink);padding:calc(var(--u)*2)}.bar.foe s{opacity:.75}
+#pay{display:flex;align-items:center;gap:calc(var(--u)*6)}#payInfo{flex:1;color:var(--dim)}#pay button{min-width:calc(var(--u)*64)}
+#arms{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*6);min-height:0}
+#arms button{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:calc(var(--u)*2);text-align:center;padding:calc(var(--u)*4)}
+#arms img{width:calc(var(--u)*40);height:calc(var(--u)*40);object-fit:contain}#arms b{font-weight:400;color:var(--gold)}#arms small{font-size:inherit}#arms em{font-style:normal;color:#9fe3ff}#arms button:disabled b{color:#b9a06a}#arms button:disabled img{opacity:.6}
 #bFire{flex:1;font-size:calc(var(--u)*20);padding:0;background:#c5352f;box-shadow:inset 0 calc(var(--u)*2) 0 #ff8b62,inset 0 calc(var(--u)*-3) 0 #7d1b23}
 #bFire:hover:not(:disabled){background:#dd4a3c}
 .sheet{position:absolute;inset:calc(var(--u)*26) calc(var(--u)*24) calc(var(--u)*8);padding:calc(var(--u)*8) calc(var(--u)*10);background:var(--panel);border:calc(var(--u)*2) solid var(--ink);box-shadow:inset 0 0 0 calc(var(--u)*1) var(--edge);display:flex;flex-direction:column;gap:calc(var(--u)*6);z-index:5}
@@ -117,15 +128,29 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
 #yard .pair{display:flex;flex-direction:column;gap:calc(var(--u)*2)}#yard .pair button{flex:1;padding:0 calc(var(--u)*5)}
 #yDone{flex:1;background:#2f7d4a;box-shadow:inset 0 calc(var(--u)*2) 0 #7fdc9c,inset 0 calc(var(--u)*-3) 0 #1a4a2b}
 #map{z-index:6;gap:calc(var(--u)*7)}#cGold{color:var(--gold);font-size:calc(var(--u)*20)}
-#route{display:flex;justify-content:space-between;position:relative;padding:0 calc(var(--u)*4)}
-#route::before{content:"";position:absolute;left:calc(var(--u)*34);right:calc(var(--u)*34);top:calc(var(--u)*22);border-top:calc(var(--u)*2) dashed var(--edge)}
-#route div{position:relative;width:calc(var(--u)*66);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*4);color:var(--dim);text-align:center}
-#route span{width:calc(var(--u)*44);height:calc(var(--u)*44);border-radius:50%;border:calc(var(--u)*2) solid var(--ink);display:grid;place-items:center;box-shadow:inset calc(var(--u)*-6) calc(var(--u)*-6) 0 rgba(20,14,40,.35)}
-#route img{width:calc(var(--u)*32);height:calc(var(--u)*32)}
-#route .next span{box-shadow:0 0 0 calc(var(--u)*3) var(--gold),inset calc(var(--u)*-6) calc(var(--u)*-6) 0 rgba(20,14,40,.35)}#route .next{color:var(--gold)}
-#route .later img{filter:brightness(0);opacity:.55}#route .later span{opacity:.55}#route .won img{opacity:.35}#route .won span::after{content:"OK";position:absolute;font-size:calc(var(--u)*20);color:#7cf09a;text-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 var(--ink)}
-#foe{display:flex;gap:calc(var(--u)*14);align-items:center;background:var(--panel2);padding:calc(var(--u)*8) calc(var(--u)*12);flex:1}
-#foe img{width:calc(var(--u)*80);height:calc(var(--u)*80)}#foe div{display:flex;flex-direction:column;gap:calc(var(--u)*7)}#fTrait{color:#ff9a96}#fFresh{color:#9fe3ff}#fLoot{color:var(--gold)}
+#route{position:relative;inset:auto;flex:1 1 0;min-height:0;width:100%;height:0;display:block;image-rendering:auto;background:#0c081e}
+#foe{display:flex;gap:calc(var(--u)*14);align-items:center;background:var(--panel2);padding:calc(var(--u)*5) calc(var(--u)*12)}
+#foe img{width:calc(var(--u)*56);height:calc(var(--u)*56)}#foe div{flex:1;display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:calc(var(--u)*7) calc(var(--u)*12)}#fTrait{color:#ff9a96}#fFresh{color:#9fe3ff}#fLoot{color:var(--gold)}
+/* Startseite: Jeder Modus ist ein Himmelskörper. --x ist die Mitte, --y die Oberkante. */
+#mMain{position:absolute;inset:0;pointer-events:none}#menu h1,#menu .sub{position:relative;pointer-events:none}
+.w{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*4);padding:0;background:none!important;border:0;box-shadow:none!important;pointer-events:auto;white-space:nowrap;text-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 var(--ink),calc(var(--u)*-1) 0 0 var(--ink),0 calc(var(--u)*-1) 0 var(--ink)}
+.w:active{transform:translateX(-50%) translateY(calc(var(--u)*1))!important}
+.w img{height:calc(var(--u)*62);transition:transform .15s}.w:hover img,.w:focus-visible img{transform:scale(1.06)}.w:hover b,.w:focus-visible b{color:var(--gold)}
+.w img[data-art=red]{height:calc(var(--u)*94);margin:0 0 calc(var(--u)*-2)}.w.main img{height:calc(var(--u)*150)}.w b{font-weight:400}.w.main b{font-size:calc(var(--u)*20);line-height:1;color:var(--gold)}
+.w small{font-size:inherit;color:#9fe3ff}.w.locked img{filter:brightness(.5) saturate(.45)}.w.locked b,.w.locked small{color:var(--dim)!important}
+.w.locked b::before{content:"";display:inline-block;width:calc(var(--u)*9);height:calc(var(--u)*10);margin-right:calc(var(--u)*4);vertical-align:-10%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23b9aee0' d='M2 0h5v1h1v3h1v6H0V4h1V1h1zM3 1v3h3V1z'/%3E%3Cpath fill='%23231d3d' d='M4 6h1v2H4z'/%3E%3C/svg%3E") center/100% 100%}
+#hud:not(.editing) .ed,#hud.editing #yAll,#hud.editing [data-tool=fix],#hud.editing .folk,#hud.editing .pow,#hud.editing .sup{display:none}
+#forge,#choose{z-index:6}.sheet footer{display:flex;gap:calc(var(--u)*8);align-items:center;justify-content:flex-end}.sheet footer button{padding:calc(var(--u)*8) calc(var(--u)*14)}
+.go{background:#2f7d4a;box-shadow:inset 0 calc(var(--u)*2) 0 #7fdc9c,inset 0 calc(var(--u)*-3) 0 #1a4a2b}.go:hover:not(:disabled){background:#3a9159}#choose .go{padding:calc(var(--u)*8) calc(var(--u)*32)}
+#gInfo,#oNote{color:var(--dim)}#oNote{flex:1}#gName{margin-right:auto;color:var(--dim)}
+#gText{font:inherit;text-transform:uppercase;width:calc(var(--u)*118);padding:calc(var(--u)*6);margin-left:calc(var(--u)*4);color:var(--gold);background:var(--ink);border:calc(var(--u)*1) solid var(--edge);-webkit-user-select:text;user-select:text}
+.cards{flex:1 1 0;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(var(--u)*5)}
+#gCards{grid-auto-flow:row;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+#choose .cards{grid-template-columns:repeat(7,minmax(0,1fr))}#choose{gap:calc(var(--u)*4)}#choose>b{font-weight:400}#choose>b.blue{color:#8fbaff}#choose>b.red{color:#ff9a96}
+.cards button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*2);min-width:0;min-height:0;overflow:hidden;background:#17122e}
+.cards button.on{background:#5b4a1c;box-shadow:inset 0 0 0 calc(var(--u)*2) var(--gold)}
+.cards canvas{position:static;flex:1 1 0;min-height:0;width:100%;height:0;object-fit:contain;image-rendering:auto;cursor:inherit}
+.cards b{font-weight:400;white-space:nowrap;max-width:100%}.cards small{font-size:inherit;color:var(--gold);white-space:nowrap}.cards i{font-style:normal;flex:1;display:flex;align-items:center;font-size:calc(var(--u)*30);color:var(--edge)}
 #cState{color:var(--dim)}
 #map footer{display:flex;gap:calc(var(--u)*8);justify-content:flex-end}#map footer button{padding:calc(var(--u)*8) calc(var(--u)*20)}#map footer #cNew{margin-right:auto;padding-left:0}#cGo{background:#c5352f;box-shadow:inset 0 calc(var(--u)*2) 0 #ff8b62,inset 0 calc(var(--u)*-3) 0 #7d1b23}
 #radio{z-index:9}#rBox{width:calc(var(--u)*480);min-height:calc(var(--u)*130);display:grid;grid-template-columns:calc(var(--u)*88) 1fr;gap:calc(var(--u)*8) calc(var(--u)*14);padding:calc(var(--u)*12);text-align:left;background:var(--panel);border:calc(var(--u)*2) solid var(--ink);box-shadow:inset 0 0 0 calc(var(--u)*1) var(--edge)}
@@ -144,13 +169,15 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
 .compact #ammo button{width:calc(var(--u)*40)}
 .compact #ammo img{width:calc(var(--u)*32);height:calc(var(--u)*32)}
 .compact #acts{width:calc(var(--u)*72)}
+.compact #acts button{min-height:0}
+.compact.wide #acts{width:calc(var(--u)*122);display:grid;grid-template-columns:1fr calc(var(--u)*50);grid-template-rows:1fr 1fr}.compact.wide #bSuper{grid-column:2;grid-row:1/3}
+.compact #arms img{width:calc(var(--u)*34);height:calc(var(--u)*34)}
 .compact #bFire{min-width:calc(var(--u)*92)}
 .compact #yard button{min-width:calc(var(--u)*44)}
 .compact #tools{flex:4}.compact #tools button{flex:1 1 auto}
 .compact #yard .pair{gap:calc(var(--u)*4)}.compact #yard .pair button{min-width:calc(var(--u)*56)}
 .compact .sheet{inset:calc(var(--u)*4) calc(var(--u)*8);padding:calc(var(--u)*6) calc(var(--u)*10);gap:calc(var(--u)*5)}
 .compact .sheet header button,.compact #shelves button{min-width:calc(var(--u)*64)}
-.compact #route{padding-top:calc(var(--u)*3)}
 .compact #foe{padding:calc(var(--u)*4) calc(var(--u)*12)}
 .compact #map footer button{padding:0 calc(var(--u)*24)}
 .compact .cover.dim{left:calc(var(--mx)*-1);right:calc(var(--mx)*-1)}
@@ -158,7 +185,7 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
 .compact .col{width:calc(var(--u)*220);gap:calc(var(--u)*5)}
 .compact .opts{bottom:calc(var(--u)*2)}
 @media (orientation:portrait) and (max-width:700px){#turnme{display:flex}}
-@media (prefers-reduced-motion:reduce){#banner.go{animation:ban2 1.5s}@keyframes ban2{0%,80%{opacity:1}100%{opacity:0}}#toasts p{animation:none}}
+@media (prefers-reduced-motion:reduce){#banner.go{animation:ban2 1.5s}@keyframes ban2{0%,80%{opacity:1}100%{opacity:0}}#toasts p,#bSuper.ready{animation:none}#bSuper.ready{box-shadow:inset 0 0 0 calc(var(--u)*2) var(--gold)}}
 </style>
 </head>
 <body>
@@ -167,9 +194,9 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
 
   <div id="hud" hidden>
     <div id="top">
-      <div class="side blue" id="side0"><b class="nm"></b><span class="gold" title="Gold"></span><span class="folk" title="Volk"></span><span class="pow" title="Pulver"></span></div>
+      <div class="side blue" id="side0"><b class="nm"></b><span class="gold" title="Gold"></span><span class="folk" title="Volk"></span><span class="pow" title="Pulver"></span><i class="sup" title="Superwaffe"><s></s></i></div>
       <div id="mid"><span id="round"></span><span id="wind"></span></div>
-      <div class="side red" id="side1"><b class="nm"></b><span class="gold" title="Gold"></span><span class="folk" title="Volk"></span><span class="pow" title="Pulver"></span></div>
+      <div class="side red" id="side1"><b class="nm"></b><span class="gold" title="Gold"></span><span class="folk" title="Volk"></span><span class="pow" title="Pulver"></span><i class="sup" title="Superwaffe"><s></s></i></div>
       <button id="pause" aria-label="Pause">II</button>
     </div>
     <div id="deeds" aria-hidden="true"></div>
@@ -185,13 +212,14 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
         <button data-ammo="drill" title="Bohrkugel"><img alt="Bohrkugel"><i></i></button>
         <button data-ammo="steer" title="Steuerkugel"><img alt="Steuerkugel"><i></i></button>
       </div>
-      <div id="acts"><button id="bMarket">Markt</button><button id="bKing">König</button></div>
+      <div id="acts"><button id="bMarket">Markt</button><button id="bKing">König</button><button id="bSuper"><span>Super</span></button></div>
       <button id="bFire">Feuer!</button>
     </div>
     <div id="yard" hidden>
       <div id="tools">
-        <button data-tool="S">Stein<em>40</em></button><button data-tool="T">Dick<em>80</em></button><button data-tool="M">Metall<em>140</em></button><button data-tool="K">Kammer<em>160</em></button><button data-tool="fix">Flicken<em>je Block</em></button><button data-tool="del">Abriss<em>Hälfte zurück</em></button>
+        <button data-tool="S">Stein<em>40</em></button><button data-tool="T">Dick<em>80</em></button><button data-tool="M">Metall<em>140</em></button><button data-tool="K">Kammer<em>160</em></button><button data-tool="G" class="ed">Kuppel<em>120</em></button><button data-tool="W" class="ed">Fenster<em>40</em></button><button data-tool="D" class="ed">Tor<em>40</em></button><button data-tool="C" class="ed">Kanone<em>300</em></button><button data-tool="fix">Flicken<em>je Block</em></button><button data-tool="del">Abriss<em id="tBack"></em></button>
       </div>
+      <button id="yUndo" class="ed">Zurück<em>1 Schritt</em></button>
       <button id="yAll">Alles heil<em></em></button>
       <div class="pair"><button id="yMarket">Markt</button><button id="yKing">König</button></div>
       <button id="yDone">Fertig</button>
@@ -202,23 +230,46 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
   <div id="market" class="sheet" hidden>
     <header><h2>Markt</h2><span id="mGold"></span><span id="mNote"></span><button id="mClose">Fertig</button></header>
     <div id="tax"><label for="taxR">Steuern <output id="oTax"></output></label><input id="taxR" type="range" min="0" max="50" step="1"><span id="taxInfo"></span></div>
-    <div id="shelves"><button data-shelf="goods">Waren</button><button data-shelf="rear">Rückseite</button><button data-shelf="space">Weltraum</button><span id="shelfInfo"></span></div>
+    <div id="shelves"><button data-shelf="goods">Waren</button><button data-shelf="rear">Rückseite</button><button data-shelf="space">Weltraum</button><button data-shelf="super">Super</button><span id="shelfInfo"></span></div>
     <div id="goods"></div>
+    <div id="superBox" hidden>
+      <div id="fund"><div><span id="uText"></span><i class="bar"><s id="uBar"></s></i></div><div><span id="eText"></span><i class="bar foe"><s id="eBar"></s></i></div></div>
+      <div id="pay"><span id="payInfo"></span><button data-pay="50">+50</button><button data-pay="100">+100</button><button data-pay="9999">Maximum</button></div>
+      <div id="arms"></div>
+    </div>
   </div>
 
   <div id="menu" class="cover">
     <h1>Ballermond</h1><p class="sub" id="sub">Zwei Burgen. Zwei Könige. Ein Mond.</p>
-    <div id="mMain" class="col"><button data-go="camp">Feldzug</button><button data-go="solo">Gegen den Computer</button><button data-go="duo">Zu zweit</button><button data-go="help">So geht's</button></div>
+    <div id="mMain">
+      <button data-go="solo" class="w" style="--x:70;--y:142"><img data-art="red" alt=""><b>Computer</b><small>Schnelles Duell</small></button>
+      <button data-go="duo" class="w" style="--x:181;--y:196"><img data-art="moon" alt=""><b>Zu zweit</b><small>An einem Gerät</small></button>
+      <button data-go="camp" class="w main" style="--x:318;--y:127"><img data-art="blue" alt=""><b>Feldzug</b><small id="campNote"></small></button>
+      <button data-go="siege" id="bSiege" class="w" style="--x:460;--y:196"><img data-art="hole" alt=""><b>Belagerung</b><small></small></button>
+      <button data-go="forge" id="bForge" class="w" style="--x:570;--y:142"><img data-art="asteroid" alt=""><b>Burg-Editor</b><small></small></button></div>
     <div id="mLevel" class="col" hidden><button data-level="0">Knappe <small>zielt schlecht</small></button><button data-level="1">Ritter <small>lernt schnell</small></button><button data-level="2">König <small>trifft oft</small></button><button data-go="back" class="quiet">Zurück</button></div>
-    <div class="row opts"><button id="install" class="quiet" hidden>App installieren</button><button data-opt="sound" class="quiet"></button><button data-opt="music" class="quiet"></button><button data-opt="shake" class="quiet"></button></div>
+    <div class="row opts"><button data-go="help" class="quiet">So geht's</button><button id="install" class="quiet" hidden>App installieren</button><button data-opt="sound" class="quiet"></button><button data-opt="music" class="quiet"></button><button data-opt="shake" class="quiet"></button></div>
   </div>
 
   <div id="map" class="sheet" hidden>
-    <header><h2>Feldzug</h2><span id="cGold"></span><button id="cMenu">Menü</button></header>
-    <div id="route"></div>
+    <header><h2 id="cTitle">Feldzug</h2><span id="cGold"></span><button id="cMenu">Menü</button></header>
+    <canvas id="route" aria-label="Weltraumkarte"></canvas>
     <div id="foe"><img id="fKing" alt=""><div><h2 id="fName"></h2><p id="fTrait"></p><p id="fFresh"></p><p id="fLoot"></p></div></div>
     <p id="cState"></p>
     <footer><button id="cNew" class="quiet"></button><button id="cYard">Werft</button><button id="cGo">Kampf!</button></footer>
+  </div>
+
+  <div id="forge" class="sheet" hidden>
+    <header><h2>Burg-Editor</h2><span id="gInfo"></span><button id="gMenu">Menü</button></header>
+    <div id="gCards" class="cards"></div>
+    <footer><label id="gName">Name <input id="gText" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><button id="gDel" class="quiet"></button><button id="gSmall">Klein anfangen</button><button id="gStd">Standardburg umbauen</button><button id="gEdit" class="go">Bearbeiten</button></footer>
+  </div>
+
+  <div id="choose" class="sheet" hidden>
+    <header><h2 id="oTitle"></h2><button id="oBack">Zurück</button></header>
+    <b class="blue" id="oName0"></b><div class="cards row0"></div>
+    <b class="red" id="oName1"></b><div class="cards row1"></div>
+    <footer><span id="oNote"></span><button id="oGo" class="go"></button></footer>
   </div>
 
   <div id="radio" class="cover dim" hidden><div id="rBox"><img id="sWho" alt=""><div><b id="sName"></b><p id="sText"></p></div><button id="sNext">Weiter</button></div></div>
@@ -234,9 +285,12 @@ h1{font-weight:400;font-size:calc(var(--u)*60);line-height:1;color:var(--gold);t
       <li><b>Wind:</b> Ohne Windfahne siehst du nur die Richtung, und die Vorschau lässt ihn weg.</li>
       <li><b>Markt:</b> Kaufe so viel du willst, bevor du schießt. Über 20 % Steuern läuft dir das Volk davon.</li>
       <li><b>König:</b> Er kann in eine andere Kammer umziehen. Das kostet deinen Zug.</li>
-      <li><b>Später:</b> Ab Runde 4 zieht ein Mond die Kugeln an, ab Runde 7 kommen Satelliten, ab Runde 10 hagelt es Asteroiden.</li>
+      <li><b>Später:</b> Ab Runde 4 zieht ein Mond die Kugeln an, ab Runde 7 kommen Satelliten, ab Runde 14 hagelt es Asteroiden.</li>
+      <li><b>Superwaffe:</b> Zahle Gold ein, bis dein Konto voll ist. Sie reißt Mauern auf, den König musst du danach selbst treffen.</li>
+      <li><b>Belagerung:</b> Öffnet sich nach dem Feldzug. Deine Siegerburg gegen endlos viele Gegner, eine Niederlage beendet den Lauf.</li>
+      <li><b>Burg-Editor:</b> Öffnet sich auch nach dem Feldzug. Deine Burgen kämpfen im Duell oder als Startburg im neuen Feldzug.</li>
       <li><b>Trickschüsse:</b> Portale, Löcher und Nebel tauchen ab Runde 2 auf. Eigene Prallfelder drehst du durch Antippen. Kunstvolle Treffer bringen Gold.</li>
-      <li><b>Tasten:</b> Pfeile zielen, Leertaste feuert, C Kanone, 1 bis 4 Kugel, M Markt, K König, Esc Pause, Mausrad oder zwei Finger zoomen. In der Werft schiebst du das Bild durch Ziehen.</li>
+      <li><b>Tasten:</b> Pfeile zielen, Leertaste feuert, C Kanone, 1 bis 4 Kugel, M Markt, K König, S Superwaffe, Esc Pause, Mausrad oder zwei Finger zoomen. In der Werft schiebst du das Bild durch Ziehen.</li>
     </ul>
   </div>
 
@@ -263,7 +317,7 @@ const CFG = {
   DT: 1 / 120, MAX_TIME: 24,
   GRAVITY: 60, POWER_SPEED: 17, WIND_ACC: 0.4, WIND_MAX: 10,
   MIN_POWER: 2, MAX_POWER: 10,
-  MOON_FROM: 4, SATS_FROM: 7, HAIL_FROM: 10,
+  MOON_FROM: 4, SATS_FROM: 7, HAIL_FROM: 14,
   MOON: { r: 18, gm: 240000 }, SAT: { r: 8, gm: 75000 },
   START: { gold: 1000, people: 500, tax: 20, powder: 50, stone: 5 },
   DERRICK_GOLD: [70, 45], MAX_DERRICKS: 3, MAX_CANNONS: 4, REPAIRS_PER_TURN: 2,
@@ -276,7 +330,12 @@ const CFG = {
     drill: { r: 9, dmg: 2, pierce: 2 },
     steer: { r: 13, dmg: 3 },
     meteor: { r: 13, dmg: 3 },
+    giant: { r: 40, dmg: 9 },
+    borer: { r: 34, dmg: 8, pierce: 4, bite: 5 },
   },
+  // Superwaffen: beide zahlen auf ein eigenes Konto ein, höchstens cap je Zug. Nach dem Einsatz ist rest Züge Pause.
+  // glow: so viele Runden lassen sich ihre Löcher nicht flicken. weak: Wirkung, wenn ein Kuppelschild bremst.
+  SUPER: { price: 1200, cap: 200, from: 6, rest: 3, glow: 3, weak: 0.7, laser: { r: 16, turns: 3, bite: 6, blocks: 2 } },
   KING_RADIUS: 9,
   // Trickschüsse: je Partie zwei der drei Himmelserscheinungen.
   WONDERS_FROM: [2, 6], PORTAL_R: 24, HOLE: { r: 17, gm: 1100000 }, NEBULA: { rx: 170, ry: 78, drag: 0.75 },
@@ -298,10 +357,16 @@ const CFG = {
   ],
   CANNONS: [[6, 5], [4, 4]],
   AI: [
-    { angle: 3.8, power: 0.4, decay: 0.92, min: 0.5, king: 0.2, tax: 15, smart: false },
-    { angle: 3.6, power: 0.38, decay: 0.88, min: 0.4, king: 0.6, tax: 22, smart: true },
-    { angle: 1.5, power: 0.15, decay: 0.85, min: 0.3, king: 0.95, tax: 25, smart: true, top: true },
+    { angle: 3.8, power: 0.4, decay: 0.92, min: 0.5, king: 0.2, tax: 15, smart: false, save: 0.35 },
+    { angle: 3.6, power: 0.38, decay: 0.88, min: 0.4, king: 0.6, tax: 22, smart: true, save: 0.6 },
+    { angle: 1.5, power: 0.15, decay: 0.85, min: 0.3, king: 0.95, tax: 25, smart: true, top: true, save: 0.5 },
   ],
+};
+
+const SUPERS = {
+  giant: { name: 'Riesenkugel', info: 'Reißt ein großes Loch in die Mauer', hint: 'Schildkuppel bremst sie' },
+  borer: { name: 'Sprengbohrer', info: 'Gräbt sich ein, explodiert nach dem Gegnerzug', hint: 'Der König kann vorher umziehen' },
+  laser: { name: 'Laser', info: 'Brennt 3 Runden lang an einer Stelle', hint: 'Lässt sich abschießen' },
 };
 
 const ITEMS = {
@@ -414,7 +479,7 @@ function newPlayer(name, { layout = CFG.LAYOUT, ...setup } = {}) {
     blocks, cannons: CFG.CANNONS.map(([col, row]) => ({ col, row })), derricks: CFG.SLOTS.map((_, i) => i === 0), extras: CFG.SLOTS.map(() => null), anchorOn: false,
     king: { col: 2, row: 3 }, twin: null, kingHit: false,
     vane: false, scope: false, shield: false, satellite: false,
-    repairs: 0, waited: false, shots: 0, income: 0, note: '',
+    super: { gold: 0, paid: 0, rest: 0 }, repairs: 0, waited: false, shots: 0, income: 0, note: '',
     ...structuredClone(setup),
   };
   pl.rows = castleRows(pl);
@@ -434,8 +499,8 @@ const RULES = { moon: CFG.MOON_FROM, moons: 1, sats: CFG.SATS_FROM, hail: CFG.HA
 
 function newGame({ seed = 1, names = ['Blau', 'Rot'], starter, rules, setups = [], yard = false } = {}) {
   const s = {
-    seed, rs: seed | 0, round: 1, turn: 0, starter: 0, half: 0, phase: 'turn', winner: null, reason: '',
-    wind: 0, planets: [makePlanet(0), makePlanet(1)], rock: null, mid: null, wonders: [], portals: null, hole: null, nebula: null, plates: [], bodies: [], orbit: 0, prices: {}, ship: null, shipWait: 2, news: [],
+    seed, rs: seed | 0, round: 1, turn: 0, starter: 0, half: 0, phase: 'turn', again: false, winner: null, reason: '',
+    wind: 0, planets: [makePlanet(0), makePlanet(1)], rock: null, mid: null, wonders: [], portals: null, hole: null, nebula: null, plates: [], bodies: [], bombs: [], orbit: 0, prices: {}, ship: null, shipWait: 2, news: [],
     players: names.map((n, i) => newPlayer(n, setups[i])), rules: { ...RULES, ...rules }, yard,
   };
   s.starter = starter ?? (rnd(s) < 0.5 ? 0 : 1);
@@ -551,6 +616,8 @@ function beginTurn(s) {
   const pl = s.players[s.turn];
   pl.note = '';
   pl.repairs = 0;
+  pl.super.paid = 0;
+  if (pl.super.rest > 0) pl.super.rest--;
   pl.income = incomeOf(pl);
   pl.gold += pl.income;
   pl.moved = peopleChange(pl);
@@ -600,12 +667,12 @@ function placeCannon(pl) {
   return !!c;
 }
 
-function repairTarget(pl) {
+function repairTarget(pl, round = Infinity) {
   const ok = (b) => b.row === 0 || pl.blocks.some((o) => o.hp > 0 && Math.abs(o.col - b.col) + Math.abs(o.row - b.row) === 1);
   return pl.blocks
-    .filter((b) => b.hp <= 0 && ok(b) && !pl.cannons.some((c) => c.col === b.col && c.row === b.row))
+    .filter((b) => b.hp <= 0 && !(b.hot > round) && ok(b) && !pl.cannons.some((c) => c.col === b.col && c.row === b.row))
     .sort((a, b) => a.row - b.row || b.col - a.col)[0]
-    || pl.blocks.filter((b) => b.hp < CFG.HP[b.kind]).sort((a, b) => a.hp / CFG.HP[a.kind] - b.hp / CFG.HP[b.kind])[0];
+    || pl.blocks.filter((b) => b.hp > 0 && b.hp < CFG.HP[b.kind]).sort((a, b) => a.hp / CFG.HP[a.kind] - b.hp / CFG.HP[b.kind])[0];
 }
 
 function cannotBuy(s, item) {
@@ -614,9 +681,9 @@ function cannotBuy(s, item) {
   if (!ITEMS[item]) return 'Gibt es nicht';
   if (s.rules.lock[item]) return `Ab Kampf ${s.rules.lock[item]}`;
   if (s.yard && (ITEMS[item].space || item === 'repair')) return 'Nur im Kampf';
-  if (item === 'repair' && !repairTarget(pl)) return 'Alles heil';
+  if (item === 'repair' && !repairTarget(pl, s.round)) return pl.blocks.some((b) => b.hp <= 0 && b.hot > s.round) ? 'Glüht noch' : 'Alles heil';
   if (item === 'repair' && pl.repairs >= CFG.REPAIRS_PER_TURN) return 'Morgen wieder';
-  if (item === 'cannon' && (pl.cannons.length >= CFG.MAX_CANNONS || !(cannonSlot(pl) || freeSlots(pl).length))) return 'Kein Platz';
+  if (item === 'cannon' && (pl.cannons.length >= CFG.MAX_CANNONS || !((!s.edit && cannonSlot(pl)) || freeSlots(pl).length))) return 'Kein Platz';
   if (item === 'derrick' && (pl.derricks.filter(Boolean).length >= CFG.MAX_DERRICKS || !freeSlots(pl).length)) return 'Kein Platz';
   if (['vane', 'scope', 'shield'].includes(item) && pl[item]) return 'Vorhanden';
   if (ITEMS[item].rear && extraSlot(pl, item) >= 0) return 'Vorhanden';
@@ -663,12 +730,68 @@ function buy(s, item, opt = {}) {
   else if (item === 'derrick') pl.derricks[slot] = true;
   else if (['vane', 'scope', 'shield'].includes(item)) pl[item] = true;
   else if (item === 'repair') {
-    const b = repairTarget(pl);
+    const b = repairTarget(pl, s.round);
     b.hp = CFG.HP[b.kind];
     pl.repairs++;
     return { ok: true, block: b };
   }
   return { ok: true };
+}
+
+// ---------- Superwaffen ----------
+// Warum man gerade nicht einzahlen darf, sonst ''.
+function cannotPay(s) {
+  const pl = s.players[s.turn], u = pl.super, S = CFG.SUPER;
+  if (s.phase !== 'turn' || s.yard) return 'Gerade nicht';
+  if (s.rules.lock.super) return `Ab Kampf ${s.rules.lock.super}`;
+  if (u.rest > 0) return u.rest === 1 ? 'Kühlt noch 1 Runde ab' : `Kühlt noch ${u.rest} Runden ab`;
+  if (u.gold >= S.price) return 'Voll geladen';
+  if (u.paid >= S.cap) return 'Mehr geht erst nächste Runde';
+  return pl.gold > 0 ? '' : 'Kein Gold';
+}
+const maxPay = (s) => { const pl = s.players[s.turn], S = CFG.SUPER; return cannotPay(s) ? 0 : Math.max(0, Math.min(S.cap - pl.super.paid, S.price - pl.super.gold, pl.gold)); };
+function paySuper(s, amount) {
+  const pl = s.players[s.turn], n = Math.min(maxPay(s), Math.floor(Number(amount)) || 0);
+  if (n <= 0) return 0;
+  pl.gold -= n; pl.super.gold += n; pl.super.paid += n;
+  return n;
+}
+function cannotSuper(s) {
+  const pl = s.players[s.turn], S = CFG.SUPER;
+  if (s.phase !== 'turn' || s.yard) return 'Gerade nicht';
+  if (s.rules.lock.super) return `Ab Kampf ${s.rules.lock.super}`;
+  if (pl.super.rest > 0) return cannotPay(s);
+  if (pl.super.gold < S.price) return `Noch ${S.price - pl.super.gold} Gold`;
+  return s.round < S.from ? `Ab Runde ${S.from}` : '';
+}
+// Die Superwaffe kostet nicht den Zug: Danach darf man noch normal handeln.
+function spendSuper(s) { s.again = true; s.players[s.turn].super = { gold: 0, paid: CFG.SUPER.cap, rest: CFG.SUPER.rest }; }
+// Der Laser schwebt schräg über der eigenen Burg, an der ersten freien Stelle.
+function laserSpot(s, p) {
+  const x = (d) => (p === 0 ? d : CFG.W - d), spots = [[500, 130], [470, 180], [540, 170], [500, 225], [450, 120], [560, 240]].map(([a, y]) => ({ x: x(a), y }));
+  const others = [...s.bodies, ...s.plates, ...(s.portals || []), ...(s.hole ? [s.hole] : []), ...(s.ship ? [s.ship] : [])];
+  return spots.find((o) => others.every((b) => Math.hypot(b.x - o.x, b.y - o.y) > 60)) || spots[0];
+}
+// Die Superwaffe selbst besiegt nie einen König: Er flieht in eine heile Kammer oder den Bunker, sonst hockt er in den Trümmern.
+function fleeKing(s, p, who) {
+  const pl = s.players[p], old = pl[who], other = who === 'king' ? pl.twin : pl.king;
+  const from = old.slot !== undefined ? kingPos(s, p) : (({ x, y }) => ({ x: x + 8, y: y + 8 }))(cellRect(p, old.col, old.row));
+  const dist = (b) => { const r = cellRect(p, b.col, b.row); return Math.hypot(r.x + 8 - from.x, r.y + 8 - from.y); };
+  const free = (b) => !other || b.col !== other.col || b.row !== other.row;
+  const room = rooms(pl).filter((b) => free(b) && !(b.col === old.col && b.row === old.row)).sort((a, b) => dist(a) - dist(b))[0];
+  const hole = extraSlot(pl, 'bunker');
+  let ruin = false;
+  if (room) pl[who] = { col: room.col, row: room.row };
+  else if (hole >= 0 && who === 'king') pl.king = { slot: hole };
+  else {
+    ruin = true;
+    const b = pl.blocks.filter((k) => k.row === 0 && free(k)).sort((a, c) => (c.hp > 0) - (a.hp > 0) || dist(a) - dist(c))[0];
+    b.was ??= b.kind; b.kind = 'K'; b.hp = 1; b.hot = 0;
+    pl.cannons = pl.cannons.filter((c) => c.col !== b.col || c.row !== 0);
+    pl[who] = { col: b.col, row: 0 };
+  }
+  const now = pl[who], to = now.slot !== undefined ? kingPos(s, p) : (({ x, y }) => ({ x: x + 8, y: y + 8 }))(cellRect(p, now.col, now.row));
+  return { type: 'flee', p, x: from.x, y: from.y, tx: to.x, ty: to.y, ruin };
 }
 
 function setTax(s, t) {
@@ -715,6 +838,19 @@ function finishTurn(s) {
     s.reason = s.phase === 'hail' ? 'hail' : s.winner === 'draw' ? 'both' : s.winner === s.turn ? 'shot' : 'own';
     s.phase = 'over';
     return null;
+  }
+  if (s.again) { s.again = false; s.phase = 'turn'; return null; }
+  // Nach dem Gegnerzug gehen steckende Bohrer hoch, und der Laser brennt weiter.
+  if (s.phase === 'shot' || s.phase === 'done') {
+    const foe = 1 - s.turn, bombs = s.bombs.filter((b) => b.owner === foe), laser = s.bodies.find((b) => b.kind === 'laser' && b.owner === foe);
+    if (bombs.length || laser) {
+      const shot = newShot(-1, 'after');
+      s.phase = 'after';
+      s.bombs = s.bombs.filter((b) => b.owner !== foe);
+      for (const b of bombs) shot.balls.push({ x: b.x, y: b.y, vx: 0, vy: 0, ammo: 'fuse', weak: b.weak, t: 0 });
+      if (laser) shot.balls.push({ x: laser.x, y: laser.y, vx: 0, vy: 0, ammo: 'beam', owner: foe, t: 0 });
+      return shot;
+    }
   }
   if (s.phase !== 'hail' && s.half === 1 && s.round >= s.rules.hail) {
     s.phase = 'hail';
@@ -880,7 +1016,7 @@ function collide(s, b, owner) {
   if (s.hole && b.ammo !== 'meteor' && Math.hypot(s.hole.x - b.x, s.hole.y - b.y) < s.hole.r) return { type: 'hole' };
   if (s.rock && inRim(s.rock, b.x, b.y)) return { type: 'rock' };
   if (b.ammo !== 'meteor') {
-    for (const o of s.bodies) if (Math.hypot(o.x - b.x, o.y - b.y) < o.r + 2) return { type: 'body', body: o };
+    for (const o of s.bodies) if (!(o.kind === 'laser' && o.owner === owner) && Math.hypot(o.x - b.x, o.y - b.y) < o.r + 2) return { type: 'body', body: o };
     if (s.ship && Math.abs(b.x - s.ship.x) < 24 && Math.abs(b.y - s.ship.y) < 11) return { type: 'ship' };
   }
   for (const p of [0, 1]) {
@@ -930,6 +1066,7 @@ function blast(s, x, y, r, dmg) {
 
 function killBlock(s, p, k, ev, fall) {
   k.hp = 0;
+  if (s.mercy) k.hot = s.round + CFG.SUPER.glow;
   const r = cellRect(p, k.col, k.row);
   ev.push({ type: 'block', p, kind: k.kind, x: r.x + 8, y: r.y + 8, fall });
   if (isKing(s.players[p], k.col, k.row)) hitKing(s, p, ev, k);
@@ -937,6 +1074,8 @@ function killBlock(s, p, k, ev, fall) {
 function hitKing(s, p, ev, cell) {
   const pl = s.players[p];
   if (pl.kingHit) return;
+  // Superwaffen vertreiben den König nur. Wohin er flieht, steht erst fest, wenn der Staub sich legt.
+  if (s.mercy) { s.mercy.add(p + (pl.twin && cell.col === pl.twin.col && cell.row === pl.twin.row ? 'twin' : 'king')); return; }
   if (pl.twin) {
     // Zwei Könige: erst wenn beide getroffen sind, ist Schluss.
     if (cell.col !== pl.twin.col || cell.row !== pl.twin.row) [pl.king, pl.twin] = [pl.twin, pl.king];
@@ -993,6 +1132,57 @@ function hitExtra(s, p, i, ev) {
   }
 }
 
+function gently(s, ev, act) {
+  s.mercy = new Set();
+  const res = act(), hit = [...s.mercy];
+  delete s.mercy;
+  for (const k of hit) ev.push(fleeKing(s, Number(k[0]), k.slice(1)));
+  return res;
+}
+const softer = (type, weak) => (weak ? { ...type, r: type.r * CFG.SUPER.weak, dmg: type.dmg * CFG.SUPER.weak } : type);
+
+// Ein Laserstoß: höchstens so viele Blöcke und so viel Schaden, wie die Einstellungen erlauben.
+function burn(s, laser, ev) {
+  const foe = 1 - laser.owner, L = CFG.SUPER.laser, pl = s.players[foe], d = Math.hypot(laser.tx - laser.x, laser.ty - laser.y), dx = (laser.tx - laser.x) / d, dy = (laser.ty - laser.y) / d;
+  laser.left--;
+  let bite = L.bite, n = L.blocks, end = null;
+  for (let i = 0; i < d + 260 && n > 0 && bite > 0; i += 2) {
+    const x = laser.x + dx * i, y = laser.y + dy * i;
+    if (pl.shield && inShield(s, foe, x, y)) { pl.shield = false; ev.push({ type: 'absorb', p: foe, x, y }); end = { x, y }; break; }
+    if (inRim(s.planets[foe], x, y)) { end ??= { x, y }; break; }
+    const k = pl.blocks.find((b) => { if (b.hp <= 0) return false; const r = cellRect(foe, b.col, b.row); return x >= r.x && x < r.x + 16 && y >= r.y && y < r.y + 16; });
+    if (!k) continue;
+    const dmg = Math.min(bite, k.hp); bite -= dmg; k.hp -= dmg; n--; end = { x, y };
+    ev.push({ type: 'boom', x, y, r: 9, ammo: 'beam' });
+    if (k.hp <= 0) killBlock(s, foe, k, ev, false); else { ev.push({ type: 'crack', p: foe }); break; }
+  }
+  collapse(s, foe, ev);
+  if (laser.left <= 0) { s.bodies = s.bodies.filter((o) => o !== laser); ev.push({ type: 'laserEnd', x: laser.x, y: laser.y }); }
+}
+// Den Laser aufstellen. Ziel ist ein Block der gegnerischen Burg.
+function fireLaser(s, col, row) {
+  const p = s.turn, k = s.players[1 - p].blocks.find((b) => b.col === col && b.row === row && b.hp > 0);
+  if (cannotSuper(s) || !k) return null;
+  const r = cellRect(1 - p, col, row), at = laserSpot(s, p);
+  spendSuper(s);
+  s.phase = 'shot';
+  s.bodies = s.bodies.filter((b) => b.kind !== 'laser' || b.owner !== p);
+  s.bodies.push({ kind: 'laser', owner: p, r: CFG.SUPER.laser.r, gm: 0, ...at, tx: r.x + 8, ty: r.y + 8, left: CFG.SUPER.laser.turns });
+  const shot = newShot(p, 'laser');
+  shot.balls.push({ x: at.x, y: at.y, vx: 0, vy: 0, ammo: 'beam', owner: p, t: 0 });
+  return shot;
+}
+// Zünder und Strahl fliegen nicht, sie warten kurz und wirken dann.
+function timed(s, b, ev) {
+  b.t += CFG.DT;
+  if (!b.fired && b.t > 1.2) {
+    b.fired = true;
+    if (b.ammo === 'fuse') gently(s, ev, () => explode(s, b.x, b.y, softer(CFG.AMMO.borer, b.weak), ev, 'borer'));
+    else { const o = s.bodies.find((q) => q.kind === 'laser' && q.owner === b.owner); if (o) gently(s, ev, () => burn(s, o, ev)); }
+  }
+  if (b.t > (b.ammo === 'fuse' ? 1.2 : 2.6)) b.dead = true;
+}
+
 function explode(s, x, y, { r, dmg }, ev, ammo) {
   ev.push({ type: 'boom', x, y, r, ammo });
   for (const h of blast(s, x, y, r, dmg)) {
@@ -1027,9 +1217,10 @@ function fire(s, { cannon, angle, power, ammo }) {
   const pl = s.players[s.turn], c = pl.cannons[cannon];
   angle = Math.max(0, Math.min(180, angle));
   power = Math.max(CFG.MIN_POWER, Math.min(CFG.MAX_POWER, power));
-  if (s.phase !== 'turn' || !c || !(pl.ammo[ammo] > 0) || pl.powder < Math.ceil(power) || !Number.isFinite(angle + power)) return null;
+  const big = ammo === 'giant' || ammo === 'borer';
+  if (s.phase !== 'turn' || !c || (big ? cannotSuper(s) : !(pl.ammo[ammo] > 0)) || pl.powder < Math.ceil(power) || !Number.isFinite(angle + power)) return null;
   s.phase = 'shot';
-  pl.ammo[ammo]--;
+  if (big) spendSuper(s); else pl.ammo[ammo]--;
   pl.powder -= Math.ceil(power);
   pl.shots++;
   const shot = newShot(s.turn, ammo);
@@ -1049,6 +1240,7 @@ function stepShot(s, shot) {
   if (shot.done) return ev;
   shot.t += CFG.DT;
   for (const b of [...shot.balls]) {
+    if (b.ammo === 'fuse' || b.ammo === 'beam') { timed(s, b, ev); continue; }
     const { warps, bounces, x: fromX, y: fromY } = b;
     advance(s, b, s.wind);
     if (b.ammo !== 'meteor') watch(s, b);
@@ -1083,12 +1275,13 @@ function stepShot(s, shot) {
 }
 
 function impact(s, shot, b, hit, ev) {
-  const type = CFG.AMMO[b.ammo];
+  const type = CFG.AMMO[b.ammo], big = b.ammo === 'giant' || b.ammo === 'borer';
   if (hit.type === 'lost') { ev.push({ type: 'lost', x: b.x, y: b.y }); return true; }
   if (hit.type === 'hole') { ev.push({ type: 'swallow', x: b.x, y: b.y }); return true; }
   if (hit.type === 'shield') {
     s.players[hit.p].shield = false;
     ev.push({ type: 'absorb', p: hit.p, x: b.x, y: b.y });
+    if (big) { b.weak = true; return false; }
     return true;
   }
   if (hit.type === 'body') {
@@ -1096,7 +1289,8 @@ function impact(s, shot, b, hit, ev) {
     if (hit.body.kind !== 'moon') {
       s.bodies = s.bodies.filter((o) => o !== hit.body);
       if (hit.body.kind === 'own') s.players[hit.body.owner].satellite = false;
-      ev.push({ type: 'sat', x: hit.body.x, y: hit.body.y });
+      ev.push({ type: 'sat', kind: hit.body.kind, x: hit.body.x, y: hit.body.y });
+      if (big) return false;
     } else ev.push({ type: 'moon', x: b.x, y: b.y });
     return true;
   }
@@ -1105,7 +1299,7 @@ function impact(s, shot, b, hit, ev) {
     s.ship = null;
     s.shipWait = CFG.SHIP_COOLDOWN;
     s.players[shot.owner].gold += CFG.SHIP_LOOT;
-    return true;
+    return !big;
   }
   if (hit.type === 'block' && b.ammo === 'drill' && b.pierce < type.pierce) {
     b.pierce++;
@@ -1118,7 +1312,23 @@ function impact(s, shot, b, hit, ev) {
       return false;
     }
   }
-  explode(s, b.x, b.y, type, ev, b.ammo);
+  if (b.ammo === 'borer' && hit.p !== undefined) {
+    if (hit.type === 'block' && b.pierce < (b.weak ? 2 : type.pierce)) {
+      b.pierce++;
+      const k = hit.block;
+      k.hp -= type.bite;
+      if (k.hp <= 0) {
+        gently(s, ev, () => { killBlock(s, hit.p, k, ev, false); collapse(s, hit.p, ev); });
+        b.vx *= 0.9; b.vy *= 0.9;
+        return false;
+      }
+    }
+    // Bleibt stecken und tickt, bis der Gegner einmal dran war.
+    s.bombs.push({ owner: shot.owner, x: b.x, y: b.y, weak: !!b.weak });
+    ev.push({ type: 'stuck', p: hit.p, x: b.x, y: b.y });
+    return true;
+  }
+  if (big) gently(s, ev, () => explode(s, b.x, b.y, softer(type, b.weak), ev, b.ammo)); else explode(s, b.x, b.y, type, ev, b.ammo);
   if (hit.type === 'rock' && s.rock) {
     ev.push({ type: 'rock', x: b.x, y: b.y });
     if (rockSize(s.rock) < 17) { ev.push({ type: 'rockGone', x: s.rock.x, y: s.rock.y }); s.rock = null; }
@@ -1159,6 +1369,10 @@ const brain = (level) => (typeof level === 'object' ? level : CFG.AI[level]);
 function aiShop(s, level) {
   const L = brain(level), me = s.players[s.turn], got = [];
   setTax(s, me.people < 300 ? 15 : L.tax);
+  // Erst zurücklegen, dann einkaufen. Was am Ende übrig ist, wandert zum Teil auch aufs Konto.
+  // Wer klug ist, baut in den ersten Runden lieber Einnahmen auf.
+  const put = (n, keep) => (L.smart && s.round < (L.saveFrom ?? 3) ? 0 : paySuper(s, Math.min(n, me.gold - keep)));
+  if (!L.miser) put(Math.round(me.income * (L.save ?? 0.4)), 150);
   const want = (item, reserve = 0, opt) => {
     if (cannotBuy(s, item) || me.gold - price(s, item) < reserve) return false;
     const ok = buy(s, item, opt).ok;
@@ -1195,6 +1409,7 @@ function aiShop(s, level) {
   if (me.cannons.length < 2) want('cannon', save);
   if (me.powder < 30) want('powder', save);
   if (me.ammo.stone < 3) want('stone', save);
+  if (L.save !== 0) put(L.smart ? 999 : 60, 260);
   return got;
 }
 
@@ -1214,6 +1429,7 @@ function score(s, p, t, ammo) {
   let v = -d + (t.bounces && t.hit.p === foe ? CFG.BANK_BONUS : 0);
   const type = CFG.AMMO[ammo];
   if (t.hit.type === 'shield') return t.hit.p === foe ? 60 : -500;
+  if (t.hit.body?.kind === 'laser') return 300;
   if (['body', 'lost', 'hole'].includes(t.hit.type)) return -900;
   if (t.hit.type === 'ship') return 40;
   if (t.hit.type === 'extra') {
@@ -1327,6 +1543,12 @@ function aiAction(s, level) {
   const wind = me.vane ? s.wind : Math.sign(s.wind) * 5;
   const best = aimBest(s, p, wind, { love: L.love, hint: turnBank(s, p, wind) });
   if (!best) return { type: 'skip' };
+  if (!cannotSuper(s) && best.v > -120) {
+    const k = s.players[1 - p].king, kinds = ['giant', 'borer', 'laser'], kind = L.super ?? kinds[Math.floor(rnd(s) * 3)];
+    const goal = s.players[1 - p].blocks.filter((b) => b.hp > 0).sort((a, b) => Math.hypot(a.col - k.col, a.row - k.row) - Math.hypot(b.col - k.col, b.row - k.row))[0];
+    if (kind === 'laser' && goal && k.slot === undefined) return { type: 'laser', col: goal.col, row: goal.row };
+    best.ammo = kind === 'laser' ? 'giant' : kind;
+  }
   const err = Math.max(L.min, L.decay ** me.shots);
   const r1 = (v) => Math.round(v * 10) / 10;
   const limit = Math.min(CFG.MAX_POWER, me.powder);
@@ -1337,12 +1559,66 @@ function aiAction(s, level) {
 
 function doAction(s, a) {
   if (a.type === 'fire') return fire(s, a);
+  if (a.type === 'laser') return fireLaser(s, a.col, a.row);
   if (a.type === 'king') moveKing(s, a.room);
   else skipTurn(s);
   return null;
 }
 
+// --- core/siege
+
+
+
+// Belagerung: endlose Reihe zufälliger Gegner. Gleiche Startzahl und Nummer ergeben immer denselben Gegner.
+const NAMES = [['Rudi', 'der Rostige'], ['Berthold', 'der Breite'], ['Hedwig', 'die Harte'], ['Ottokar', 'der Olle'], ['Gundula', 'die Grimmige'], ['Knut', 'der Krumme'], ['Walburga', 'die Wilde'], ['Egon', 'der Eilige'], ['Trude', 'die Trotzige'], ['Balduin', 'der Bleiche'], ['Zenzi', 'die Zähe'], ['Fridolin', 'der Freche'], ['Irmgard', 'die Irre'], ['Lothar', 'der Laute'], ['Mechthild', 'die Mächtige'], ['Siegbert', 'der Sture'], ['Adele', 'die Adlige'], ['Hagen', 'der Hungrige'], ['Olga', 'die Ordentliche'], ['Wenzel', 'der Wackere'], ['Petra', 'die Pünktliche'], ['Detlef', 'der Dreiste'], ['Uschi', 'die Unbeugsame']];
+const QUIRKS = [
+  { trait: 'Liebt Splitterkugeln', ai: { love: 'split' }, ammo: { split: 4 } },
+  { trait: 'Geizig, aber dicke Mauern', ai: { miser: true }, wall: 0.3, rich: 0.5 },
+  { trait: 'Steinreich', rich: 1.7, derricks: [0, 1, 2] },
+  { trait: 'Versteckt sich hinter einem Schild', shield: true, extras: { 3: 'gen' } },
+  { trait: 'Spart auf einen Laser', ai: { super: 'laser', save: 0.8 } },
+  { trait: 'Spart auf eine Riesenkugel', ai: { super: 'giant', save: 0.8 } },
+  { trait: 'Spart auf einen Sprengbohrer', ai: { super: 'borer', save: 0.8 } },
+  { trait: 'Zielt gut, schläft aber manchmal ein', ai: { sleep: 0.25 }, aim: 0.8 },
+  { trait: 'Zielt sehr gut, baut aber schlecht', aim: 0.7, wall: -0.3 },
+  { trait: 'Verbiegt deine Schüsse', extras: { 4: 'anchor' } },
+];
+const PLACES = [
+  { place: 'Ruhiges All', rules: { moon: 99, sats: 99, hail: 14 } }, { place: 'Ein Mond von Anfang an', rules: { moon: 1, sats: 99, hail: 14 } }, { place: 'Zwei Monde', rules: { moon: 1, moons: 2, sats: 99, hail: 14 } },
+  { place: 'Satelliten von Anfang an', rules: { moon: 5, sats: 1, hail: 14 } }, { place: 'Früher Asteroidenhagel', rules: { moon: 4, sats: 7, hail: 7 } }, { place: 'Portale', rules: { moon: 4, sats: 8, hail: 14, wonders: [[1, 'portal']] } }, { place: 'Schwarzes Loch', rules: { moon: 5, sats: 8, hail: 14, wonders: [[2, 'hole']] } },
+];
+const HELLO = ['Deine Burg gefällt mir. Ich nehme sie!', 'Bist du der mit der Kuh?', 'Klopf, klopf! Hier kommt eine Kugel.', 'Ich belagere dich nur kurz. Dauert nicht lang.', 'Nettes Mäuerchen. Wäre schade drum.', 'Schon wieder du? Na warte!', 'Mein Volk hat Langeweile. Pech für dich.', 'Ergib dich, dann gibt es Kuchen!'];
+const SIEGE = { BOSS: 5, GOLD: 1500, MIN_GOLD: 600 };
+
+function siegeFoe(seed, n) {
+  const r = { rs: (Math.imul(seed | 0, 31) + Math.imul(n + 1, 7919)) | 0 }, pick = (l) => l[Math.floor(rnd(r) * l.length)], boss = (n + 1) % SIEGE.BOSS === 0;
+  rnd(r); rnd(r);
+  // Erst nach allen Namen wiederholt sich einer, Eigenheiten kommen nie zweimal direkt nacheinander.
+  const [name, by] = NAMES[(((seed >>> 0) % NAMES.length) + n * 7) % NAMES.length], q = QUIRKS[(((seed >>> 5) % QUIRKS.length) + n * 3) % QUIRKS.length], p = pick(PLACES);
+  const lvl = n + (boss ? 2 : 0), aim = Math.max(0.8, 4.2 * 0.87 ** lvl) * (q.aim ?? 1), top = Math.min(12, 7 + Math.floor(lvl / 2)), wall = Math.max(0, Math.min(1, 0.15 + lvl * 0.08 + (q.wall ?? 0)));
+
+  // Volle Säulen vom Boden aus stehen immer. Hinten hoch, vorn niedriger für die Kanonen.
+  const high = Array.from({ length: CFG.COLS }, (_, c) => Math.max(2, Math.round(top * (c < 5 ? 0.62 + rnd(r) * 0.3 : 0.4 + rnd(r) * 0.25))));
+  const home = 1 + Math.floor(rnd(r) * 3); high[home] = top - 1;
+  const stone = () => { const x = rnd(r); return x < wall * 0.45 ? 'M' : x < wall * 1.2 ? 'T' : x > 0.93 ? 'W' : 'S'; };
+  const grid = high.map((h) => Array.from({ length: h }, (_, row) => { const k = stone(); return row === h - 1 && k === 'W' ? 'S' : k; }));
+  grid[home].push('G'); grid[3 + (home === 3 ? 1 : 0)][0] = 'D';
+  const kr = 2 + Math.floor(rnd(r) * (top - 5)), king = [home, kr]; grid[home][kr] = 'K'; grid[home][kr + 1] = wall > 0.4 ? 'M' : 'T';
+  for (let i = 0; i < (n > 5 ? 3 : 2); i++) { const c = (home + 2 + i * 2) % CFG.COLS, row = 1 + Math.floor(rnd(r) * Math.max(1, high[c] - 2)); if (row < high[c] - 1 && grid[c][row] !== 'D') grid[c][row] = 'K'; }
+  const layout = Array.from({ length: top }, (_, i) => grid.map((col) => col[top - 1 - i] ?? '.').join(''));
+  const cannons = [[6, high[6]], [4, high[4]]]; if (lvl >= 4) cannons.push([7, high[7]]);
+
+  const extras = { ...(lvl >= 3 ? { 5: 'tower' } : {}), ...(lvl >= 8 ? { 3: 'gen' } : {}), ...(lvl >= 6 ? { 4: 'bunker' } : {}), ...q.extras };
+  return {
+    name, title: `${boss ? 'Großkönig: ' : ''}${name} ${by}`, trait: q.trait + (boss ? ', doppelte Beute' : ''), place: p.place, boss, look: (((seed >>> 9) % 8) + n * 3) % 8, loot: Math.round((500 + n * 110) * (boss ? 2 : 1) / 10) * 10,
+    ai: { angle: aim, power: aim / 9.5, decay: 0.9, min: Math.max(0.25, 0.45 - lvl * 0.02), king: Math.min(0.95, 0.5 + lvl * 0.05), tax: 22, smart: true, top: lvl >= 4, save: 0.5, ...q.ai },
+    rules: { wonders: [], ...p.rules }, layout, king, cannons, gold: Math.round((600 + lvl * 220) * (q.rich ?? 1)), ammo: q.ammo, shield: !!q.shield || lvl >= 9, derricks: q.derricks || (lvl >= 5 ? [0, 1] : [0]), extras,
+    before: [['k', pick(HELLO)]], after: [['k', boss ? 'Unmöglich! Ich bin doch ein Großkönig!' : pick(['Rückzug! Rückzug!', 'Das gibt eine schlechte Bewertung.', 'Na gut. Der Nächste wird es dir zeigen!', 'Meine schöne Burg...'])]],
+  };
+}
+
 // --- core/campaign
+
 
 
 
@@ -1354,7 +1630,7 @@ const CAMP = {
   PITY: 0.25, PITY_MAX: 5,
   // Ab der zweiten Niederlage in Folge baut das Volk die Burg wieder auf.
   HELP_FROM: 2, HELP: { gold: 300, powder: 50, stone: 5 },
-  UNLOCK: { drill: 2, split: 3, plate: 3, mill: 4, dome: 4, shield: 5, steer: 5, satellite: 6, anchor: 6, gen: 7, tower: 7, bunker: 7 },
+  UNLOCK: { drill: 2, split: 3, plate: 3, mill: 4, dome: 4, shield: 5, steer: 5, satellite: 6, anchor: 6, gen: 7, tower: 7, bunker: 7, super: 3 },
   START: ['.G......', '.TT...S.', 'TKTT.SS.', 'TTTSSSSS', 'SWTKTSWS', 'TSTDTTST'],
 };
 
@@ -1364,7 +1640,7 @@ const FOES = [
   {
     name: 'Kuno', title: 'Kuno der Verschlafene', trait: 'Schießt manchmal gar nicht', fresh: 'Das Grundspiel', loot: 400,
     look: { hue: 35, flag: '#e0b040', dark: '#94701e' },
-    ai: mind(6, 0.65, { sleep: 0.3, smart: false, king: 0.1, tax: 15 }), rules: { moon: 99, sats: 99, hail: 12, wonders: [], ship: false },
+    ai: mind(6, 0.65, { sleep: 0.3, smart: false, king: 0.1, tax: 15 }), rules: { moon: 99, sats: 99, hail: 15, wonders: [], ship: false },
     layout: ['..G.....', '..S...S.', '.SKS.SS.', '.SSS.SS.', 'SWTSSSWS', 'TSTDTSTT'], king: [2, 3], cannons: [[6, 5], [4, 2]], gold: 300,
     before: [['k', 'Uaaah... wer stört meinen Mittagsschlaf?'], ['d', 'Jemand hat dem Mondkaiser die Krone geklaut. Warst du das?'], ['k', 'Ich? Ich klau höchstens Kissen. Aber wer mich weckt, kriegt Ärger!']],
     after: [['k', 'Schon gut, schon gut! Frag den Geizhals Gero. Der hortet alles, was glänzt.'], ['k', 'Und jetzt... Licht aus... zzz.']],
@@ -1372,7 +1648,7 @@ const FOES = [
   {
     name: 'Gero', title: 'Geizhals Gero', trait: 'Dicke Mauern, kaum Munition', fresh: 'Bohrkugel', loot: 600,
     look: { hue: 140, flag: '#7cc04a', dark: '#467a26' },
-    ai: mind(4.8, 0.5, { miser: true }), rules: { moon: 99, sats: 99, hail: 12, wonders: [[4, 'nebula']], ship: false },
+    ai: mind(4.8, 0.5, { miser: true }), rules: { moon: 99, sats: 99, hail: 15, wonders: [[4, 'nebula']], ship: false },
     layout: ['..T.....', '.TMT....', '.TKT..T.', '.TTTTTT.', 'TTKTTTTT', 'TMTTTWTT', 'MMTDTTMM'], king: [2, 4], cannons: [[6, 5], [4, 4]], gold: 200,
     before: [['k', 'Eintritt fünf Gold! Gucken kostet extra.'], ['d', 'Gib die Krone raus, Gero!'], ['k', 'Eine Krone? Weißt du, was das Polieren kostet? Und jede Kugel auf dich kostet auch!']],
     after: [['k', 'Hör auf! Weißt du, was so eine Mauer kostet?'], ['k', 'Gräfin Kometa hat neulich mit etwas Goldenem geprahlt. Die Auskunft macht drei Gold.']],
@@ -1380,7 +1656,7 @@ const FOES = [
   {
     name: 'Kometa', title: 'Gräfin Kometa', trait: 'Liebt Splitterkugeln', fresh: 'Portale, Splitterkugel, Prallfeld', loot: 800,
     look: { hue: -60, flag: '#e05ab4', dark: '#8f2c72' },
-    ai: mind(4.4, 0.46, { love: 'split' }), rules: { moon: 99, sats: 99, hail: 11, wonders: [[1, 'portal']], ship: false },
+    ai: mind(4.4, 0.46, { love: 'split', super: 'giant' }), rules: { moon: 99, sats: 99, hail: 14, wonders: [[1, 'portal']], ship: false },
     layout: ['..G..G..', '..S..S..', '.SKS.SS.', '.SSSSSS.', '.WSKSSW.', 'SSTSTSSS', 'SWTTTSWS', 'TSTDTTST'], king: [2, 5], cannons: [[6, 6], [4, 5]], gold: 500, ammo: { split: 4 },
     before: [['k', 'Mein Lieber! Kommst du zum Feuerwerk?'], ['d', 'Ich komme wegen der Krone.'], ['k', 'Ach, wie langweilig. Dann bist du eben das Feuerwerk!']],
     after: [['k', 'Bravo! Was für ein Finale.'], ['k', 'Das Goldene war nur mein Diadem. Baron von Bohr gräbt Tag und Nacht. Fragt sich, was er da versteckt.']],
@@ -1388,7 +1664,7 @@ const FOES = [
   {
     name: 'Bohr', title: 'Baron von Bohr', trait: 'Viele Bohrtürme, sehr reich', fresh: 'Handelsschiff, Bauten für die Rückseite', loot: 1100,
     look: { hue: -5, flag: '#e08a3c', dark: '#8f4f1c' },
-    ai: mind(4, 0.42), rules: { moon: 99, sats: 99, hail: 11, wonders: [[3, 'nebula']] },
+    ai: mind(4, 0.42, { super: 'borer', save: 0.6 }), rules: { moon: 99, sats: 99, hail: 14, wonders: [[3, 'nebula']] },
     layout: ['.G......', '.T......', '.TT...T.', '.TKT..T.', 'TTTTT.TT', 'SWTTTTWS', 'STKTTTTS', 'TTTTWTTT', 'MTMDMMTM'], king: [2, 5], cannons: [[6, 7], [4, 5], 1], gold: 1500, derricks: [0, 2, 3, 4],
     before: [['k', 'Zeit ist Gold. Gold ist Gold. Und du stehst auf meinem Gold!'], ['d', 'Hast du die Krone verbuddelt?'], ['k', 'Wenn da unten eine liegt, gehört sie mir. Feuer frei, das zahl ich aus der Portokasse!']],
     after: [['k', 'Alles umgegraben, keine Krone. Nur Mondkäse.'], ['k', 'Die Zwillinge tragen neuerdings zwei Kronen. Rechne mal nach!']],
@@ -1396,7 +1672,7 @@ const FOES = [
   {
     name: 'Zwillinge', title: 'Die Mondzwillinge', trait: 'Zwei Könige, beide müssen fallen', fresh: 'Kreisender Mond, Kuppelschild, Steuerkugel', loot: 1400, plural: true,
     look: { hue: 175, flag: '#5ac0d8', dark: '#287488' },
-    ai: mind(4.4, 0.45), rules: { moon: 1, sats: 99, hail: 11, wonders: [[4, 'portal']] },
+    ai: mind(4.4, 0.45), rules: { moon: 1, sats: 99, hail: 14, wonders: [[4, 'portal']] },
     layout: ['.G....G.', '.S....S.', 'TSS..SST', 'SKS..SKS', 'TSSSSSST', 'SWSTTSWS', 'TSSKSSST', 'TSTTTTST', 'MTTDTTTM'], king: [1, 5], twin: [6, 5], cannons: [[7, 7], [3, 5], [4, 5]], gold: 900,
     before: [['k', 'Wir haben die Krone nicht!'], ['k', 'Genau! Er hat sie nicht!'], ['d', 'Moment, wer von euch redet gerade?'], ['k', 'Ich! Nein, ich!']],
     after: [['k', 'Er ist schuld!'], ['k', 'Nein, er! Unsere Kronen sind aus Pappe. Aber Sir Satellit hört alles ab. Der weiß Bescheid.']],
@@ -1404,7 +1680,7 @@ const FOES = [
   {
     name: 'Satellit', title: 'Sir Satellit', trait: 'Verbiegt deine Schüsse', fresh: 'Satelliten, Schwarzes Loch, Schwerkraftanker', loot: 1700,
     look: { hue: 215, flag: '#6a7cf0', dark: '#36409c' },
-    ai: mind(3.7, 0.38, { top: true, king: 0.7 }), rules: { moon: 3, sats: 1, hail: 11, wonders: [[2, 'hole']] },
+    ai: mind(3.7, 0.38, { top: true, king: 0.7, super: 'laser' }), rules: { moon: 3, sats: 1, hail: 14, wonders: [[2, 'hole']] },
     layout: ['..G.....', '..T.....', '.TMT....', '.TKT..T.', '.TMT.TT.', 'TTTTTTTT', 'TWTKTTWT', 'TTTTTMTT', 'MTWTTWTM', 'MMTDTTMM'], king: [2, 6], cannons: [[6, 7], [4, 5], 1], gold: 1100, extras: { 3: 'anchor' }, derricks: [0],
     before: [['k', 'Ich höre dich. Ich höre dich schon seit drei Planeten.'], ['d', 'Dann weißt du ja, was ich suche.'], ['k', 'Natürlich. Aber deine Kugeln fliegen hier, wohin ICH will!']],
     after: [['k', 'Empfang... gestört...'], ['k', 'Na gut. Isolde hat neulich etwas Rundes eingeschlossen. Unter drei Schilden!']],
@@ -1420,7 +1696,7 @@ const FOES = [
   {
     name: 'Kaiser', title: 'Der falsche Kaiser', trait: 'Riesige Burg, alles davon', fresh: 'Mehrere Monde und alles auf einmal', loot: 5000,
     look: { hue: -18, flag: '#ffd35a', dark: '#a0741c' },
-    ai: mind(3.2, 0.32, { top: true, king: 0.9, tax: 25 }), rules: { moon: 1, moons: 2, sats: 5, hail: 9, wonders: [[2, 'hole'], [4, 'portal']] },
+    ai: mind(3.2, 0.32, { top: true, king: 0.9, tax: 25, save: 0.6 }), rules: { moon: 1, moons: 2, sats: 5, hail: 12, wonders: [[2, 'hole'], [4, 'portal']] },
     layout: ['..G..G..', '..M..M..', '.TKTTMT.', '.TMTTTT.', 'TTTTTTTT', 'TWTKTTWT', 'TMTTTMTT', 'TTTTTTTT', 'MTKTTTKM', 'MWTTTTWM', 'MMTMMTMM', 'MMMDMMMM'], king: [2, 9], cannons: [[7, 8], [6, 10], [0, 8]], gold: 1800, extras: { 3: 'gen', 4: 'tower', 5: 'bunker' }, derricks: [0, 1],
     before: [['k', 'Knie nieder! Ich bin der Mondkaiser. Und ich habe dich losgeschickt, damit du mir alle Könige vom Hals schaffst.'], ['d', 'Du hast gar keine Krone auf!'], ['k', 'Äh. Die ist... in der Reinigung. WACHEN!']],
     after: [['k', 'Ich geb auf! Ich hab die Krone nie gehabt. Sie ist mir beim Klauen runtergefallen. Auf eine Weide.'], ['c', 'Muh.'], ['d', 'Moment. Was hat die Kuh da auf dem Kopf?'], ['c', 'MUUUH!']],
@@ -1445,7 +1721,10 @@ function newCampaign() {
 }
 // Was nach einem Kampf oder Ausbau übrig bleibt. Satelliten und Prallfelder bleiben am Kampfort zurück.
 function keep(pl) {
-  const { gold, people, tax, powder, ammo, blocks, cannons, derricks, extras, king, vane, scope, shield } = pl;
+  const { gold, people, tax, powder, ammo, cannons, derricks, extras, vane, scope, shield } = pl;
+  // Glut und Notlager in den Trümmern enden mit dem Kampf.
+  const blocks = pl.blocks.map(({ col, row, kind, hp, was }) => ({ col, row, kind: was ?? kind, hp: was ? Math.min(hp, CFG.HP[was]) : hp }));
+  const king = pl.king.slot === undefined && !blocks.some((b) => b.col === pl.king.col && b.row === pl.king.row && isRoom(b)) ? { col: -1, row: -1 } : pl.king;
   return structuredClone({ gold, people, tax, powder, ammo, blocks, cannons, derricks, extras, king, vane, scope, shield });
 }
 
@@ -1480,7 +1759,21 @@ function patch(pl) {
   return fixed;
 }
 
-const foeOf = (c) => FOES[Math.min(c.stage, FOES.length - 1)];
+const siegeKing = (seed, n) => { const f = siegeFoe(seed, n); return { ...f, look: FOES[f.look].look }; };
+const foeAt = (c, i) => (c.siege ? siegeKing(c.siege.seed, i) : FOES[Math.min(i, FOES.length - 1)]);
+const foeOf = (c) => foeAt(c, c.siege ? c.siege.n : c.stage);
+
+// ---------- Belagerung ----------
+// Ein Lauf ist ein eigener kleiner Feldzug mit einer heilen Kopie der Siegerburg.
+function newSiege(from, seed) {
+  const me = structuredClone(from.me); patch(me);
+  for (const b of me.blocks) b.hp = CFG.HP[b.kind];
+  for (const e of me.extras) if (e?.kind === 'bunker') e.hp = CFG.BUNKER_HP;
+  while (me.cannons.length < 2 && placeCannon(me));
+  Object.assign(me, { gold: Math.max(SIEGE.MIN_GOLD, Math.min(SIEGE.GOLD, me.gold)), people: Math.max(500, me.people), powder: Math.max(50, me.powder) });
+  me.ammo.stone = Math.max(5, me.ammo.stone);
+  return { v: 1, stage: FOES.length, tries: 0, wins: 0, losses: 0, intro: true, rows: CAMP.MAX_ROWS, me, siege: { seed, n: 0, over: false } };
+}
 const locks = (c) => Object.fromEntries(Object.entries(CAMP.UNLOCK).filter(([, n]) => n > c.stage + 1));
 function foeMind(c) {
   const { ai } = foeOf(c), k = 1 + CAMP.PITY * Math.min(c.tries, CAMP.PITY_MAX);
@@ -1503,6 +1796,12 @@ function settle(c, s, giveUp = false) {
   const won = !giveUp && s.winner === 0, draw = !giveUp && s.winner === 'draw';
   c.me = keep(s.players[0]);
   const out = { won, draw, loot: 0, lost: 0, stage: c.stage, fixed: patch(c.me), broken: broken(c.me).length };
+  if (c.siege) {
+    out.foe = foeOf(c);
+    if (won) { out.loot = out.foe.loot; c.me.gold += out.loot; c.siege.n++; c.wins++; } else if (!draw) { c.siege.over = true; c.losses++; }
+    return out;
+  }
+  out.foe = foeOf(c);
   if (won) {
     out.loot = foeOf(c).loot; c.me.gold += out.loot;
     c.stage++; c.wins++; c.tries = 0; c.rows = Math.min(CAMP.MAX_ROWS, c.rows + 1);
@@ -1531,7 +1830,9 @@ const broken = (pl) => pl.blocks.filter((b) => b.hp < CFG.HP[b.kind]);
 const round5 = (n) => Math.max(5, Math.round(n / 5) * 5);
 const repairCost = (b) => (b.hp >= CFG.HP[b.kind] ? 0 : round5(CAMP.COST[b.kind] * CAMP.REPAIR * (1 - Math.max(0, b.hp) / CFG.HP[b.kind])));
 const repairSum = (pl) => broken(pl).reduce((n, b) => n + repairCost(b), 0);
-const refund = (b) => (b.hp > 0 ? Math.floor((CAMP.COST[b.kind] * CAMP.REFUND * b.hp) / CFG.HP[b.kind] / 5) * 5 : 0);
+// Im Burg-Editor gibt es den vollen Preis zurück.
+const rate = (s) => (s.edit ? 1 : CAMP.REFUND);
+const refund = (s, b) => (b.hp > 0 ? Math.floor((CAMP.COST[b.kind] * rate(s) * b.hp) / CFG.HP[b.kind] / 5) * 5 : 0);
 
 function standing(pl, without) {
   const alive = new Map(pl.blocks.filter((b) => b.hp > 0 && b !== without).map((b) => [b.col + ',' + b.row, b])), todo = [...alive.values()].filter((b) => b.row === 0), ok = new Set(todo);
@@ -1547,7 +1848,7 @@ function yardCheck(s, tool, col, row) {
   const held = row === 0 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => at(pl, col + x, row + y)?.hp > 0);
   if (tool === 'fix') return !b || !repairCost(b) ? no('Hier ist alles heil') : gun ? no('Hier steht eine Kanone') : b.hp <= 0 && !held ? no('Braucht einen Nachbarblock') : pay(repairCost(b));
   if (tool === 'del') {
-    if (gun) return pl.cannons.length < 2 ? no('Die letzte Kanone bleibt') : { ok: true, cost: -ITEMS.cannon.price * CAMP.REFUND };
+    if (gun) return pl.cannons.length < 2 ? no('Die letzte Kanone bleibt') : { ok: true, cost: -ITEMS.cannon.price * rate(s) };
     if (!b) return no('Hier ist nichts');
     if (b.hp > 0) {
       if (isKing(pl, col, row)) return no('Hier wohnt der König');
@@ -1555,21 +1856,29 @@ function yardCheck(s, tool, col, row) {
       if (!standing(pl, b)) return no('Sonst stürzt etwas ein');
     }
     if (isRoom(b) && pl.blocks.filter(isRoom).length < 2) return no('Die letzte Kammer bleibt');
-    return { ok: true, cost: -refund(b) };
+    return { ok: true, cost: -refund(s, b) };
+  }
+  if (tool === 'C' && s.edit) {
+    const under = at(pl, col, row - 1);
+    return gun ? no('Hier steht schon eine') : b ? no('Hier ist ein Block') : !under || under.kind === 'G' ? no('Braucht eine Mauer darunter')
+      : pl.blocks.some((k) => k.col === col && k.row > row) ? no('Braucht freien Himmel') : pl.cannons.length >= CFG.MAX_CANNONS ? no('Höchstens vier Kanonen') : pay(ITEMS.cannon.price);
   }
   if (!CAMP.COST[tool]) return no('Gibt es nicht');
   if (gun) return no('Hier steht eine Kanone');
+  if (s.edit && pl.cannons.some((c) => c.col === col && (c.row < row || (tool === 'G' && c.row === row + 1)))) return no('Die Kanone braucht hier Platz');
   if (!held) return no('Braucht einen Nachbarblock');
   if (b?.hp > 0 && b.kind === tool) return b.hp < CFG.HP[tool] ? pay(repairCost(b)) : no('Steht schon');
-  if (b?.hp > 0 && isRoom(b) && tool !== 'K') return no(isKing(pl, col, row) ? 'Hier wohnt der König' : 'Erst die Kammer abreißen');
-  if (b && isRoom(b) && tool !== 'K' && pl.blocks.filter(isRoom).length < 2) return no('Die letzte Kammer bleibt');
-  return pay(Math.max(10, CAMP.COST[tool] - (b ? refund(b) : 0)));
+  if (b?.hp > 0 && isRoom(b) && !'KG'.includes(tool)) return no(isKing(pl, col, row) ? 'Hier wohnt der König' : 'Erst die Kammer abreißen');
+  if (b && isRoom(b) && !'KG'.includes(tool) && pl.blocks.filter(isRoom).length < 2) return no('Die letzte Kammer bleibt');
+  const cost = CAMP.COST[tool] - (b ? refund(s, b) : 0);
+  return pay(s.edit ? cost : Math.max(10, cost));
 }
 function yardUse(s, tool, col, row) {
   const res = yardCheck(s, tool, col, row), pl = s.players[0], b = at(pl, col, row);
   if (!res.ok) return res;
   pl.gold -= res.cost;
   if (tool === 'fix') b.hp = CFG.HP[b.kind];
+  else if (tool === 'C') pl.cannons.push({ col, row });
   else if (tool === 'del') {
     if (pl.cannons.some((c) => c.col === col && c.row === row)) pl.cannons = pl.cannons.filter((c) => c.col !== col || c.row !== row);
     else pl.blocks = pl.blocks.filter((k) => k !== b);
@@ -1589,9 +1898,9 @@ function repairAll(s) {
   }
   return n;
 }
-// Was am Planeten steht, bringt beim Abreißen die Hälfte zurück.
+// Was am Planeten steht, bringt beim Abreißen in der Werft die Hälfte zurück.
 function clearSlot(s, i) {
-  const pl = s.players[0], back = (k) => { const g = Math.round(ITEMS[k].price * CAMP.REFUND); pl.gold += g; return { ok: true, cost: -g }; };
+  const pl = s.players[0], back = (k) => { const g = Math.round(ITEMS[k].price * rate(s)); pl.gold += g; return { ok: true, cost: -g }; };
   if (pl.derricks[i]) { pl.derricks[i] = false; return back('derrick'); }
   if (pl.cannons.some((c) => c.slot === i)) {
     if (pl.cannons.length < 2) return { ok: false, reason: 'Die letzte Kanone bleibt' };
@@ -1613,11 +1922,95 @@ function unpack(text) {
     if (c?.v !== 1 || !num(c.stage, c.tries, c.wins, c.losses, c.rows, m.gold, m.people, m.tax, m.powder, ...['stone', 'split', 'drill', 'steer'].map((k) => m.ammo[k]))) return null;
     if (c.stage > FOES.length || c.rows > CAMP.MAX_ROWS || m.derricks.length !== CFG.SLOTS.length || m.extras.length !== CFG.SLOTS.length || !Array.isArray(m.cannons)) return null;
     if (!m.blocks.every((b) => b.kind in CFG.HP && Number.isInteger(b.hp) && b.col >= 0 && b.col < CFG.COLS && b.row >= 0 && b.row < CAMP.MAX_ROWS)) return null;
+    if (c.siege && !(num(c.siege.n) && Number.isInteger(c.siege.n) && Number.isInteger(c.siege.seed))) return null;
     if (!m.blocks.some(isRoom) || !m.extras.every((e, i) => !e || (isRear(i) && ITEMS[e.kind]?.rear)) || !m.king) return null;
     if (m.king.slot !== undefined && extraSlot(m, 'bunker') !== m.king.slot) return null;
     patch(m);
     return c;
   } catch { return null; }
+}
+// Neben dem Lauf merkt sich die Belagerung Rekord und Siegerburg, auch wenn der Feldzug neu beginnt.
+const packSiege = (r) => JSON.stringify({ v: 1, best: r.best, runs: r.runs, castle: r.castle && pack(r.castle), run: r.run && pack(r.run) });
+function unpackSiege(text) {
+  const out = { best: 0, runs: 0, castle: null, run: null };
+  try {
+    const r = JSON.parse(text), n = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
+    Object.assign(out, { best: n(r.best), runs: n(r.runs), castle: r.castle ? unpack(r.castle) : null, run: r.run ? unpack(r.run) : null });
+    if (!out.run?.siege) out.run = null;
+  } catch { /* leer anfangen */ }
+  return out;
+}
+
+// --- core/editor
+
+
+
+
+// Der Burg-Editor: eigene Burgen mit festem Budget fürs Duell. Umbauen kostet nichts extra, alles bringt den vollen Preis zurück.
+// Das Budget entspricht dem Wert der Standardburg.
+const EDIT = { BUDGET: 4000, ROWS: 10, SLOTS: 6, NAME: 12, GEAR: ['vane', 'scope', 'shield'], SHOP: ['derrick', 'cannon', 'vane', 'scope', 'shield'] };
+const bare = () => ({ derricks: CFG.SLOTS.map((_, i) => i === 0), extras: CFG.SLOTS.map(() => null), gear: [] });
+const STANDARD = { name: 'Standard', layout: CFG.LAYOUT, king: { col: 2, row: 3 }, cannons: CFG.CANNONS.map(([col, row]) => ({ col, row })), ...bare() };
+const SMALL = { name: 'Klein', layout: ['.S....S.', 'SKS..SSS'], king: { col: 1, row: 0 }, cannons: [{ col: 6, row: 2 }], ...bare(), derricks: CFG.SLOTS.map(() => false) };
+
+// Ein Bauplan wird zu Startwerten für newGame.
+function planSetup(plan) {
+  const { layout, king, cannons, derricks, extras, gear } = structuredClone(plan);
+  return {
+    layout, king, cannons, derricks, ...Object.fromEntries(EDIT.GEAR.map((k) => [k, gear.includes(k)])),
+    extras: extras.map((kind) => kind && { kind, hp: kind === 'bunker' ? CFG.BUNKER_HP : 1, t: kind === 'gen' ? CFG.GEN_TURNS : 0 }),
+  };
+}
+function readPlan(pl, name) {
+  const top = Math.max(...pl.blocks.map((b) => b.row));
+  return structuredClone({
+    name, layout: Array.from({ length: top + 1 }, (_, i) => Array.from({ length: CFG.COLS }, (_, col) => at(pl, col, top - i)?.kind ?? '.').join('')),
+    king: pl.king, cannons: pl.cannons, derricks: pl.derricks, extras: pl.extras.map((e) => e?.kind ?? null), gear: EDIT.GEAR.filter((k) => pl[k]),
+  });
+}
+function worth(plan) {
+  const cost = (k) => ITEMS[k].price;
+  return [...plan.layout.join('')].reduce((n, k) => n + (CAMP.COST[k] ?? 0), 0) + plan.cannons.length * cost('cannon')
+    + plan.derricks.filter(Boolean).length * cost('derrick') + [...plan.extras.filter(Boolean), ...plan.gear].reduce((n, k) => n + cost(k), 0);
+}
+function editYard(plan) {
+  const s = newGame({ yard: true, names: [plan.name, ''], setups: [{ ...planSetup(plan), gold: EDIT.BUDGET - worth(plan) }] });
+  return Object.assign(s, { limit: EDIT.ROWS, edit: true });
+}
+
+// Neustart der Story mit einer eigenen Burg. Gold und Munition sind wie bei jedem Anfang.
+function planCampaign(plan) {
+  const c = newCampaign(), { layout, ...rest } = planSetup(plan);
+  Object.assign(c.me, rest, { blocks: fromLayout(layout) });
+  c.rows = Math.max(c.rows, layout.length);
+  return c;
+}
+const cleanName = (t, i = 0) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, EDIT.NAME) || `Burg ${i + 1}`;
+// Gibt den Plan zurück, wenn man damit antreten kann, sonst null.
+function checkPlan(p, i = 0) {
+  try {
+    const { layout, king, cannons, derricks, extras, gear } = p, n = CFG.SLOTS.length, once = (l) => new Set(l).size === l.length;
+    if (!layout.length || layout.length > EDIT.ROWS || !layout.every((l) => typeof l === 'string' && l.length === CFG.COLS && [...l].every((k) => k === '.' || k in CAMP.COST))) return null;
+    if (derricks.length !== n || extras.length !== n || derricks.filter(Boolean).length > CFG.MAX_DERRICKS) return null;
+    const pl = { blocks: fromLayout(layout), extras: extras.map((kind) => kind && { kind }) }, kinds = extras.filter(Boolean);
+    if (!extras.every((k, j) => !k || (isRear(j) && ITEMS[k]?.rear && !derricks[j])) || !once(kinds) || !once(gear) || !gear.every((k) => EDIT.GEAR.includes(k))) return null;
+    if (!cannons.length || cannons.length > CFG.MAX_CANNONS || !once(cannons.map((c) => c.slot ?? 'c' + c.col))) return null;
+    for (const c of cannons) {
+      if (c.slot !== undefined) { if (!(c.slot in CFG.SLOTS) || derricks[c.slot] || extras[c.slot]) return null; continue; }
+      const under = at(pl, c.col, c.row - 1);
+      if (!under || under.kind === 'G' || pl.blocks.some((b) => b.col === c.col && b.row >= c.row) || c.row >= EDIT.ROWS) return null;
+    }
+    const home = at(pl, king.col, king.row);
+    if (!pl.blocks.some(isRoom) || !standing(pl) || (king.slot !== undefined ? extraSlot(pl, 'bunker') !== king.slot : !(home && isRoom(home)))) return null;
+    const out = structuredClone({ name: cleanName(p.name, i), layout, king, cannons, derricks: derricks.map(Boolean), extras: extras.map((k) => k || null), gear });
+    return worth(out) > EDIT.BUDGET ? null : out;
+  } catch { return null; }
+}
+const packPlans = (list) => JSON.stringify({ v: 1, list });
+function unpackPlans(text) {
+  let list = [];
+  try { const o = JSON.parse(text); if (Array.isArray(o?.list)) list = o.list; } catch { /* leer anfangen */ }
+  return Array.from({ length: EDIT.SLOTS }, (_, i) => (list[i] ? checkPlan(list[i], i) : null));
 }
 
 // --- ui/sound
@@ -1663,6 +2056,11 @@ function noise(f0, f1, len, vol, delay = 0, type = 'lowpass') {
   f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len);
   env(g, t, vol, len); n.connect(f); f.connect(g); g.connect(master); n.start(t, Math.random()); n.stop(t + len + 0.05);
 }
+function drone(type, f, len, vol, delay) {
+  const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.03); g.gain.setValueAtTime(vol, t + len - 0.25); g.gain.linearRampToValueAtTime(0, t + len);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.05);
+}
 const tune = (type, list, step, len, vol) => list.forEach((f, i) => f && tone(type, f, f, len, vol, i * step));
 const SOUNDS = {
   click: () => tone('square', 520, 380, 0.05, 0.12),
@@ -1673,7 +2071,11 @@ const SOUNDS = {
   boom: () => { noise(1500, 60, 0.9, 1.1); tone('sine', 110, 28, 0.6, 1); },
   crumble: () => { for (let i = 0; i < 5; i++) noise(700 + Math.random() * 900, 200, 0.12, 0.35, i * 0.07 + Math.random() * 0.04, 'bandpass'); },
   shield: () => { tone('sine', 700, 1900, 0.5, 0.4); tone('triangle', 350, 950, 0.6, 0.35); },
-  split: () => { for (let i = 0; i < 4; i++) tone('square', 700 + i * 180, 500, 0.06, 0.12, i * 0.03); },
+  // Trockener Knall, dann drei kleine Splitter.
+  split: () => {
+    const t = actx.currentTime; clack(master, 1500, 1, t, 0.1, 1.3); clack(master, 3200, 1.2, t, 0.05, 0.9); blip(master, 'triangle', 420, 110, t, 0.08, 0.5, 0.001);
+    for (const d of [0.07, 0.12, 0.19]) clack(master, 2400 - d * 5000, 4, t + d, 0.03, 0.6 - d * 2);
+  },
   metal: () => { tone('square', 610, 560, 0.25, 0.15); tone('triangle', 1430, 1300, 0.35, 0.25); },
   moo: () => { tone('sawtooth', 190, 135, 0.7, 0.16); tone('square', 95, 68, 0.7, 0.08); },
   alarm: () => { for (let i = 0; i < 3; i++) tone('sawtooth', 330, 620, 0.28, 0.14, i * 0.32); },
@@ -1690,6 +2092,29 @@ const SOUNDS = {
   sat: () => { tone('square', 1500, 200, 0.5, 0.12); noise(3000, 300, 0.4, 0.4); },
   lose: () => { tune('triangle', [392, 370, 349, 330], 0.26, 0.34, 0.35); tune('square', [196, 185, 175, 165], 0.26, 0.34, 0.08); tone('sawtooth', 165, 110, 0.9, 0.1, 1.04); },
   draw: () => tune('triangle', [392, 330, 392, 330], 0.2, 0.25, 0.35),
+  // Superwaffen, alle mit Nachhall (HALL)
+  bigfire: () => { noise(7000, 2500, 0.06, 1, 0, 'highpass'); tone('sine', 130, 22, 1.5, 1.2); noise(3500, 60, 1.3, 1.2); tone('sawtooth', 150, 28, 0.8, 0.3); noise(500, 1600, 0.9, 0.5, 0.15, 'bandpass'); },
+  bigboom: () => {
+    noise(6000, 1500, 0.08, 1.3, 0, 'highpass'); tone('sine', 95, 20, 2.3, 1.3); noise(2600, 45, 2, 1.4); tone('triangle', 60, 24, 1.4, 0.7, 0.1);
+    for (let i = 0; i < 6; i++) { noise(900, 90, 0.4, 0.6, 0.45 + i * 0.32); tone('sine', 90, 32, 0.3, 0.5, 0.45 + i * 0.32); }
+    for (let i = 0; i < 16; i++) noise(500 + Math.random() * 1500, 250, 0.09, 0.5, 1 + Math.random() * 1.8, 'bandpass');
+  },
+  blast: () => {
+    tone('sine', 38, 105, 0.22, 1.1); noise(200, 2600, 0.25, 1); noise(3000, 50, 2.2, 1.4, 0.16); tone('sine', 110, 20, 2.4, 1.3, 0.16); tone('sawtooth', 90, 24, 1.2, 0.35, 0.16); noise(700, 2600, 1.1, 0.5, 0.25, 'bandpass');
+    for (let i = 0; i < 22; i++) noise(350 + Math.random() * 900, 180, 0.11, 0.6, 0.9 + Math.random() * 2, 'bandpass');
+  },
+  beam: () => {
+    // Erst laden, dann brennt der Strahl.
+    tone('sawtooth', 70, 900, 0.66, 0.18); tone('sine', 220, 2600, 0.66, 0.2); tone('square', 35, 300, 0.66, 0.08);
+    noise(8000, 700, 0.3, 0.9, 0.64, 'bandpass'); tone('sine', 180, 34, 0.7, 1, 0.64);
+    for (const [k, f, v] of [['sawtooth', 82, 0.16], ['sawtooth', 83.3, 0.16], ['sawtooth', 164.6, 0.1], ['square', 329, 0.035], ['sine', 988, 0.05], ['sine', 996, 0.05]]) drone(k, f, 1.6, v, 0.64);
+    noise(5200, 3600, 1.7, 0.35, 0.66, 'bandpass'); for (let i = 0; i < 24; i++) noise(2500 + Math.random() * 4000, 1800, 0.05, 0.45, 0.75 + Math.random() * 1.45, 'bandpass');
+  },
+  sear: () => { noise(4200, 500, 0.5, 0.9, 0, 'bandpass'); noise(900, 70, 0.6, 0.8); tone('sine', 120, 32, 0.4, 0.7); },
+  fuse: () => { let t = 0; for (let i = 0; t < 1; i++) { tone('square', 1100 + i * 45, 1050 + i * 45, 0.035, 0.16, t); t += 0.2 * 0.82 ** i + 0.03; } tone('sawtooth', 60, 620, 1.05, 0.12); tone('sine', 240, 1900, 1.05, 0.1); noise(300, 3200, 1.05, 0.3, 0, 'bandpass'); },
+  b_super: () => { tune('triangle', [330, 440, 554, 659], 0.06, 0.12, 0.3); noise(4000, 6000, 0.15, 0.1, 0.1, 'highpass'); },
+  charged: () => { tone('sawtooth', 80, 640, 0.9, 0.14); tune('square', [659, 880, 1109, 1319], 0.1, 0.25, 0.12); },
+  stuck: () => { tone('sawtooth', 300, 70, 0.4, 0.2); noise(2200, 400, 0.35, 0.6, 0, 'bandpass'); tone('square', 1250, 1200, 0.05, 0.12, 0.5); },
   // Feldzug und Werft
   build: () => { noise(900, 250, 0.09, 0.8); tone('triangle', 230, 120, 0.1, 0.5); tone('square', 1250, 1100, 0.05, 0.05, 0.05); },
   wreck: () => { noise(1400, 150, 0.3, 0.7); tone('triangle', 150, 55, 0.25, 0.5); },
@@ -1721,12 +2146,103 @@ const SOUNDS = {
 };
 // Leise Klänge anheben, damit sie neben der Musik bestehen.
 const BOOST = { b_steer: 3, b_vane: 3, b_mill: 3, b_gen: 2.5, b_repair: 2, b_scope: 2, b_tower: 2, b_split: 1.5, b_drill: 1.5, b_satellite: 1.7, b_derrick: 1.6, talkK: 2.5, talkM: 2.5, talkD: 1.5, snore: 2.5, crumble: 2.5, alarm: 2.5, coin: 1.6, king: 1.5, thrust: 2, lose: 1.3 };
+// Nachhall: [Länge in Sekunden, Anteil]
+const HALL = { bigfire: [2, 0.9], bigboom: [3, 1.1], blast: [3, 1], beam: [1.5, 0.5], sear: [1.5, 0.7], fuse: [0.8, 0.5], split: [0.9, 0.8] };
 function sound(name) {
   const main = master;
   if (BOOST[name]) { master = actx.createGain(); master.gain.value = BOOST[name]; master.connect(main); }
+  if (HALL[name]) {
+    const [sec, wet] = HALL[name], room = actx.createConvolver(), g = actx.createGain(), dry = actx.createGain();
+    room.buffer = hall(sec); g.gain.value = wet; dry.connect(master); dry.connect(room); room.connect(g); g.connect(master); master = dry;
+  }
   try { SOUNDS[name](); } finally { master = main; }
 }
 function play(name) { if (actx && !muted) try { sound(name); } catch { /* Ton ist nie wichtiger als das Spiel */ } }
+
+// ---------- Fluggeräusche ----------
+// Besondere Geschosse klingen, solange sie fliegen. Je schneller, desto höher. Stein- und Splitterkugel fliegen still.
+// Lage: [Klangform, Frequenz, Lautstärke, Flattern je Sekunde, Tiefe des Flatterns]. 'hiss' ist gefiltertes Rauschen.
+const FLIGHT = {
+  meteor: { vol: 0.8, lines: [['hiss', 330, 1, 7, 0.4], ['sine', 620, 0.09]] },
+  giant: { vol: 0.9, lines: [['hiss', 210, 1.3, 4, 0.5], ['sine', 62, 0.5, 4, 0.5], ['triangle', 124, 0.18]] },
+  borer: { vol: 0.9, lines: [['sawtooth', 74, 0.2, 19, 0.8], ['sawtooth', 112, 0.12, 19, 0.8], ['hiss', 1900, 0.35, 19, 0.8]] },
+};
+// Einzelne Schläge statt Dauerton: spielt einen Schlag und nennt die Pause bis zum nächsten. near läuft von 0 (weit weg) bis 1 (am Ziel).
+const BEATS = {
+  // Zielsuche: piept immer schneller, je näher das Ziel ist.
+  steer: { vol: 1.5, wet: 0.7, sec: 1, hit(out, t, near) { blip(out, 'sine', 932, 932, t, 0.075, 0.32, 0.012); blip(out, 'sine', 1864, 1864, t, 0.04, 0.06, 0.008); return 0.5 * 0.15 ** near; } },
+  // Schlagbohrer: schnelles, metallisches Tackern.
+  drill: { vol: 1.5, wet: 0.35, sec: 0.5, hit(out, t, near) { const v = 0.75 + Math.random() * 0.25; clack(out, 1050 + near * 250, 7, t, 0.045, 1.1 * v); clack(out, 2900, 9, t, 0.02, 0.5 * v); blip(out, 'triangle', 150, 90, t, 0.035, 0.16 * v, 0.002); return 0.062 - near * 0.026; } },
+};
+function blip(out, type, f0, f1, t, len, vol, rise) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + rise); g.gain.linearRampToValueAtTime(0, t + len);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.02);
+}
+function clack(out, f, q, t, len, vol) {
+  const n = actx.createBufferSource(), b = actx.createBiquadFilter(), g = actx.createGain();
+  n.buffer = noiseBuf; n.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + len);
+  n.connect(b); b.connect(g); g.connect(out); n.start(t, Math.random()); n.stop(t + len + 0.02);
+}
+const halls = {};
+function hall(sec) {
+  if (halls[sec]?.sampleRate === actx.sampleRate) return halls[sec];
+  const n = (actx.sampleRate * sec) | 0, b = actx.createBuffer(2, n, actx.sampleRate);
+  for (const k of [0, 1]) { const d = b.getChannelData(k); let l = 0; for (let i = 0; i < n; i++) { l += (Math.random() * 2 - 1 - l) * 0.35; d[i] = l * (1 - i / n) ** 3; } }
+  return (halls[sec] = b);
+}
+let fly = null;
+function startBeat(kind) {
+  const B = BEATS[kind], out = actx.createGain(), wet = actx.createGain(), room = actx.createConvolver(), pan = actx.createStereoPanner?.(), end = actx.createGain();
+  out.gain.value = B.vol; room.buffer = hall(B.sec); wet.gain.value = B.wet;
+  out.connect(end); out.connect(room); room.connect(wet); wet.connect(end);
+  if (pan) { end.connect(pan); pan.connect(master); } else end.connect(master);
+  return { kind, out, pan, last: pan || end, next: actx.currentTime + 0.1 };
+}
+function startFly(kind) {
+  if (BEATS[kind]) return startBeat(kind);
+  const F = FLIGHT[kind], t = actx.currentTime, out = actx.createGain(), pan = actx.createStereoPanner?.(), nodes = [], tuned = [];
+  out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(F.vol, t + 0.18);
+  if (pan) { out.connect(pan); pan.connect(master); } else out.connect(master);
+  for (const [type, f, vol, rate, depth] of F.lines) {
+    const g = actx.createGain(); g.gain.value = vol * (1 - (depth || 0) / 2); g.connect(out);
+    let src;
+    if (type === 'hiss') {
+      const band = actx.createBiquadFilter(); src = actx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      band.type = 'bandpass'; band.Q.value = 1.6; band.frequency.value = f; src.connect(band); band.connect(g); tuned.push([band.frequency, f]);
+    } else { src = actx.createOscillator(); src.type = type; src.frequency.value = f; src.connect(g); tuned.push([src.frequency, f]); }
+    src.start(t); nodes.push(src);
+    if (rate) { const lfo = actx.createOscillator(), d = actx.createGain(); lfo.frequency.value = rate; d.gain.value = (vol * depth) / 2; lfo.connect(d); d.connect(g.gain); lfo.start(t); nodes.push(lfo); }
+  }
+  return { kind, out, pan, nodes, tuned };
+}
+// Jedes Bild aufrufen. ball ist das führende Geschoss oder null, side läuft von -1 (links) bis 1 (rechts).
+function flySound(ball, side = 0, near = 0) {
+  if (!actx) return;
+  try {
+    const kind = ball && (FLIGHT[ball.ammo] || BEATS[ball.ammo]) ? ball.ammo : null, t = actx.currentTime;
+    if (fly && fly.kind !== kind) {
+      const { out, pan, nodes, last } = fly; fly = null;
+      if (last) setTimeout(() => last.disconnect(), 1500); else {
+      out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, 0.03);
+      nodes.forEach((n) => n.stop(t + 0.25)); nodes[0].onended = () => (pan || out).disconnect();
+      }
+    }
+    if (!kind || muted) return;
+    fly ??= startFly(kind);
+    if (BEATS[kind]) {
+      for (fly.next = Math.max(fly.next, t); fly.next < t + 0.04;) fly.next += BEATS[kind].hit(fly.out, fly.next, near);
+      fly.pan?.pan.setTargetAtTime(side * 0.6, t, 0.05);
+      return;
+    }
+    const k = Math.max(0.55, Math.min(2, 0.5 + Math.hypot(ball.vx, ball.vy) / 160));
+    for (const [p, f] of fly.tuned) p.setTargetAtTime(f * k, t, 0.05);
+    fly.pan?.pan.setTargetAtTime(side * 0.6, t, 0.05);
+  } catch { /* Ton ist nie wichtiger als das Spiel */ }
+}
+const flying = () => fly?.kind ?? null;
 
 // ---------- Musik ----------
 // Achtel als Notennummern, 0 heißt Pause. Acht Takte, die in wechselnder Besetzung kreisen.
@@ -1790,14 +2306,14 @@ async function measure(name, sec = 2.5) {
   let done;
   try {
     actx = c; noiseBuf = makeNoise(c); master = c.createGain(); master.gain.value = 0.5; master.connect(c.destination);
-    if (SONGS[name]) { const out = c.createGain(), S = SONGS[name]; out.gain.value = S.vol; out.connect(master); for (let i = 0; (i * 30) / S.bpm < sec; i++) songStep({ name, key: 0, bpm: S.bpm, wave: 'square', out }, i, (i * 30) / S.bpm); } else sound(name);
+    if (SONGS[name]) { const out = c.createGain(), S = SONGS[name]; out.gain.value = S.vol; out.connect(master); for (let i = 0; (i * 30) / S.bpm < sec; i++) songStep({ name, key: 0, bpm: S.bpm, wave: 'square', out }, i, (i * 30) / S.bpm); } else if (BEATS[name.slice(2)]) { const f = startFly(name.slice(2)); for (let t = 0.1; t < sec - 0.1;) t += BEATS[name.slice(2)].hit(f.out, t, t / sec); } else if (FLIGHT[name.slice(2)] && name.startsWith('f_')) startFly(name.slice(2)); else sound(name);
     done = c.startRendering();
   } finally { [actx, master, noiseBuf] = old; }
   const d = (await done).getChannelData(0); let peak = 0, sum = 0, end = 0;
   d.forEach((v, i) => { const a = Math.abs(v); peak = Math.max(peak, a); sum += a * a; if (a > 0.004) end = i; });
   return { name, peak: +peak.toFixed(2), sec: +(end / 44100).toFixed(2), rms: +Math.sqrt(sum / Math.max(1, end)).toFixed(3) };
 }
-const soundNames = () => [...Object.keys(SOUNDS), ...Object.keys(SONGS)];
+const soundNames = () => [...Object.keys(SOUNDS), ...Object.keys(SONGS), ...Object.keys({ ...FLIGHT, ...BEATS }).map((k) => 'f_' + k)];
 
 // --- ui/art
 // Dreht den Farbton einer Grafik. redOnly färbt nur kräftiges Rot um, damit Gesichter normal bleiben.
@@ -1858,14 +2374,14 @@ async function loadArt() {
 
 
 // Teilchen, Trümmer und kleine Figuren. Nur Anzeige, ohne Einfluss auf die Regeln.
-const FX = { bits: [], floats: [], texts: [], beams: [], pops: [], shake: 0, flash: 0 };
+const FX = { bits: [], floats: [], texts: [], beams: [], pops: [], rings: [], glows: [], later: [], shake: 0, flash: 0 };
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const STONE_COLORS = ['#8d8578', '#6d665e', '#a39b8c', '#4c4852'];
 
-function resetFx() { FX.bits = []; FX.floats = []; FX.texts = []; FX.beams = []; FX.pops = []; FX.shake = 0; FX.flash = 0; }
+function resetFx() { FX.bits = []; FX.floats = []; FX.texts = []; FX.beams = []; FX.pops = []; FX.rings = []; FX.glows = []; FX.later = []; FX.shake = 0; FX.flash = 0; }
 function addBits(n, x, y, o) {
-  for (let i = 0; i < n && FX.bits.length < 700; i++) {
+  for (let i = 0; i < n && FX.bits.length < 1300; i++) {
     const a = rand(0, Math.PI * 2), v = rand(0.2, 1) * (o.speed ?? 60);
     FX.bits.push({ x: x + rand(-4, 4), y: y + rand(-4, 4), vx: Math.cos(a) * v + (o.vx ?? 0), vy: Math.sin(a) * v + (o.vy ?? 0), g: o.g ?? 90, life: rand(0.5, 1) * (o.life ?? 1), t: 0, size: Math.ceil(rand(0, o.size ?? 2)), color: pick(o.colors), smoke: o.smoke });
   }
@@ -1874,6 +2390,66 @@ function boomFx(x, y, r) {
   addBits(r * 1.4, x, y, { speed: r * 6, g: 30, life: 0.5, size: 3, colors: ['#fff3c4', '#ffd35a', '#ff9a3c', '#e5484d'] });
   addBits(r * 0.9, x, y, { speed: r * 1.8, g: -14, life: 1.5, size: 5, colors: ['#5a5566', '#74707d', '#3d3a4a'], smoke: true });
   FX.shake = Math.min(9, FX.shake + r * 0.35);
+}
+// ---------- Superwaffen ----------
+const FIRE = ['#ffffff', '#fff3c4', '#ffd35a', '#ff9a3c', '#e5484d'], SMOKE = ['#5a5566', '#74707d', '#3d3a4a', '#2c2836'];
+const ring = (x, y, to, life, color, w = 10) => FX.rings.push({ x, y, to, life, color, w, t: 0 });
+const glow = (x, y, r, life, color) => FX.glows.push({ x, y, r, life, color, t: 0 });
+const later = (at, go) => FX.later.push({ at, go });
+// Ein Strahl aus Teilchen in eine Richtung.
+function jet(n, x, y, dx, dy, speed, wide, o) {
+  for (let i = 0; i < n; i++) { const v = rand(0.25, 1) * speed, q = rand(-wide, wide); addBits(1, x, y, { ...o, speed: 18, vx: (dx - dy * q) * v, vy: (dy + dx * q) * v }); }
+}
+function superMuzzle(x, y, dx, dy) {
+  glow(x, y, 120, 0.45, 'fire'); ring(x, y, 95, 0.45, '#ffe9b0', 9);
+  jet(70, x, y, dx, dy, 420, 0.35, { g: 0, life: 0.55, size: 5, colors: FIRE });
+  jet(45, x, y, dx, dy, 130, 0.9, { g: -10, life: 2, size: 7, colors: SMOKE, smoke: true });
+  FX.shake = 13; FX.flash = Math.max(FX.flash, 0.35);
+}
+function superBoom(x, y, kind, planet) {
+  const d = Math.hypot(x - planet.x, y - planet.y) || 1, ux = (x - planet.x) / d, uy = (y - planet.y) / d;
+  FX.flash = Math.max(FX.flash, 0.6); FX.quick = true; FX.shake = 20;
+  glow(x, y, 290, 1.3, 'fire'); glow(x, y, 180, 0.9, 'fire'); glow(x, y, 120, 0.5, 'white');
+  ring(x, y, 250, 0.85, '#ffffff', 16); ring(x, y, 170, 1.1, '#ff9a3c', 12);
+  addBits(130, x, y, { speed: 330, g: 30, life: 0.9, size: 5, colors: FIRE });
+  addBits(70, x, y, { speed: 170, g: 90, life: 2.6, size: 4, colors: ['#ffd35a', '#ff9a3c', '#e5484d'] });
+  addBits(70, x, y, { speed: 70, g: -12, life: 2.6, size: 9, colors: SMOKE, smoke: true });
+  if (kind === 'borer') {
+    // Der Bohrer sitzt im Boden: Die Ladung bricht als Feuersäule nach oben aus.
+    for (let i = 0; i < 7; i++) later(i * 0.07, () => { jet(26, x, y, ux, uy, 460 - i * 30, 0.16, { g: 40, life: 1.1, size: 6, colors: FIRE }); jet(12, x, y, ux, uy, 260, 0.45, { g: 120, life: 2.4, size: 7, colors: STONE_COLORS }); });
+    later(0.1, () => ring(x + ux * 60, y + uy * 60, 120, 0.7, '#ffd35a', 8));
+    later(0.22, () => { glow(x + ux * 110, y + uy * 110, 120, 0.8, 'fire'); jet(30, x + ux * 80, y + uy * 80, ux, uy, 80, 1.2, { g: -8, life: 2.6, size: 10, colors: SMOKE, smoke: true }); });
+  } else {
+    // Die Riesenkugel zerplatzt, danach zünden Nachexplosionen rundherum.
+    addBits(45, x, y, { speed: 240, g: 120, life: 2.4, size: 7, colors: STONE_COLORS });
+    for (let i = 0; i < 6; i++) later(0.14 + i * 0.1, () => { const a = rand(0, 6.28), q = rand(25, 70), bx = x + Math.cos(a) * q, by = y + Math.sin(a) * q; glow(bx, by, 65, 0.4, 'fire'); ring(bx, by, 45, 0.35, '#ffe9b0', 5); addBits(24, bx, by, { speed: 170, g: 40, life: 0.6, size: 4, colors: FIRE }); FX.shake = Math.max(FX.shake, 9); });
+  }
+}
+// Teilchen strömen zu einem Punkt: Der Laser lädt, der Zünder zieht an.
+function gather(n, x, y, r, colors) {
+  for (let i = 0; i < n; i++) { const a = rand(0, 6.28), life = rand(0.25, 0.5), px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; FX.bits.push({ x: px, y: py, vx: (x - px) / life, vy: (y - py) / life, g: 0, life, t: 0, size: Math.ceil(rand(0, 3)), color: pick(colors) }); }
+}
+// Läuft mit, solange eine Superwaffe unterwegs ist.
+function superTrail(b, laser, dt) {
+  const n = Math.floor(dt * 150 + Math.random());
+  if (b.ammo === 'giant') {
+    jet(n, b.x, b.y, 0, 0, 0, 0, { g: 0, life: 0.6, size: 7, colors: FIRE });
+    addBits(Math.ceil(n / 2), b.x, b.y, { speed: 14, g: -6, life: 1.6, size: 6, colors: SMOKE, smoke: true });
+  } else if (b.ammo === 'borer') {
+    const v = Math.hypot(b.vx, b.vy) || 1;
+    jet(n, b.x, b.y, -b.vx / v, -b.vy / v, 150, 0.8, { g: 20, life: 0.5, size: 3, colors: ['#ffffff', '#ffe89a', '#ffb03c'] });
+  } else if (b.ammo === 'fuse' && !b.fired) {
+    gather(n, b.x, b.y, 90 - b.t * 30, ['#ff5040', '#ffb03c', '#ffffff']); FX.shake = Math.max(FX.shake, b.t * 4);
+  } else if (b.ammo === 'beam' && laser) {
+    if (b.t < 0.7) gather(n * 2, laser.x, laser.y, 85, ['#ff5a8c', '#ffb0c4', '#ffffff']);
+    else if (b.t < 2.4) {
+      const d = Math.hypot(laser.tx - laser.x, laser.ty - laser.y) || 1, dx = (laser.x - laser.tx) / d, dy = (laser.y - laser.ty) / d;
+      if (!b.lit) { b.lit = true; FX.flash = Math.max(FX.flash, 0.4); ring(laser.x, laser.y, 90, 0.5, '#ffb0c4', 8); ring(laser.tx, laser.ty, 110, 0.6, '#ffffff', 10); }
+      jet(n * 2, laser.tx, laser.ty, dx, dy, 260, 1.3, { g: 110, life: 0.9, size: 4, colors: ['#ffffff', '#ffb0c4', '#ff5a8c', '#ffb03c'] });
+      addBits(Math.ceil(n / 2), laser.tx, laser.ty, { speed: 30, g: -20, life: 1.5, size: 6, colors: SMOKE, smoke: true });
+      FX.shake = Math.max(FX.shake, 4);
+    }
+  }
 }
 function rubbleFx(x, y, kind, fall) {
   const colors = kind === 'M' ? ['#3c4658', '#5a677c', '#8a5a3c'] : kind === 'G' ? ['#bfeaff', '#7ccbe8', '#ffffff'] : STONE_COLORS;
@@ -1900,13 +2476,18 @@ function stepFx(dt, s) {
   for (const f of FX.floats) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt; }
   FX.floats = FX.floats.filter((f) => f.y > -40 && f.x > -40 && f.x < CFG.W + 40);
   for (const t of FX.texts) { t.t += dt; t.y -= 20 * dt; }
+  for (const list of [FX.rings, FX.glows]) for (const o of list) o.t += dt;
+  FX.rings = FX.rings.filter((o) => o.t < o.life); FX.glows = FX.glows.filter((o) => o.t < o.life);
+  for (const o of FX.later) o.at -= dt;
+  const due = FX.later.filter((o) => o.at <= 0); FX.later = FX.later.filter((o) => o.at > 0); for (const o of due) o.go();
   for (const b of FX.beams) b.t += dt;
   FX.beams = FX.beams.filter((b) => b.t < 0.35);
   FX.texts = FX.texts.filter((t) => t.t < 1.8);
   for (const o of FX.pops) o.t += dt;
   FX.pops = FX.pops.filter((o) => o.t < 1.5);
   FX.shake = Math.max(0, FX.shake - dt * 14);
-  FX.flash = Math.max(0, FX.flash - dt * 2.2);
+  // Der Blitz einer Superwaffe verschwindet auch in der Zeitlupe schnell.
+  FX.flash = Math.max(0, FX.flash - dt * (FX.quick ? 9 : 2.2)); if (!FX.flash) FX.quick = false;
 }
 
 // --- ui/view
@@ -1925,7 +2506,7 @@ function prepareLayers() {
     skyCtx.save(); skyCtx.translate(i * 2048, j * 1152); skyCtx.scale(i ? -2 : 2, j ? -2 : 2);
     skyCtx.drawImage(IMG.sky, 0, 0); skyCtx.restore();
   }
-  prepareBodies();
+  prepareBodies(); prepareSupers();
   // Titelbild: nur die beiden Planeten, weich in den Himmel geblendet.
   titleCtx.drawImage(IMG.title, 0, 0);
   titleCtx.globalCompositeOperation = 'destination-in';
@@ -1937,6 +2518,15 @@ function prepareLayers() {
   titleCtx.fillStyle = down; titleCtx.fillRect(0, 0, 512, 288);
 }
 
+// Bilder für die Startseite. Die beiden Burgen stammen aus dem Titelbild und laufen am Rand weich aus.
+function menuArt(name) {
+  if (name !== 'blue' && name !== 'red') return scale2x(IMG[name]).toDataURL();
+  const [c, g] = newCanvas(205, 248), m = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.drawImage(titleLayer, name === 'blue' ? 0 : -307, -40);
+  m.addColorStop(0.78, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.translate(102, 136); g.scale(102, 118); g.fillStyle = m; g.fillRect(-2, -2, 4, 4);
+  return c.toDataURL();
+}
 // Verdoppelt Pixelgrafik mit glatten Kanten statt mit groben Klötzen.
 function scale2x(img) {
   const w = img.width, H = img.height, [, a] = newCanvas(w, H), [c, g] = newCanvas(w * 2, H * 2);
@@ -1952,6 +2542,61 @@ function scale2x(img) {
   }
   g.putImageData(out, 0, 0);
   return c;
+}
+
+// Superwaffen, Pixel für Pixel gerechnet. Dieselben Bilder dienen als Zeichen im Markt.
+function paint(n, at) {
+  const [c, g] = newCanvas(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const col = at(x - (n - 1) / 2, y - (n - 1) / 2, x, y); if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); } }
+  return c;
+}
+function prepareSupers() {
+  const shade = (list, v) => list[Math.max(0, Math.min(list.length - 1, Math.floor(v * list.length)))];
+  const iron = ['#262335', '#3a3850', '#54546e', '#74768f', '#9a9db4', '#c9ccdc'], gold = ['#7a4a14', '#b87420', '#e8a83c', '#ffd98a'], red = ['#5e1522', '#97212e', '#d23b3b', '#ff8a7a'];
+  IMG.i_giant = paint(36, (x, y, i, j) => {
+    const d = Math.hypot(x, y), a = Math.atan2(y, x), spike = Math.abs(((a / (Math.PI / 4)) % 1 + 1) % 1 - 0.5) > 0.5 - 1.9 / Math.max(d, 1) ? 17.6 : 14.2;
+    if (d > spike) return null; if (d > spike - 1.3 || (d > 13.4 && d < 14.6)) return '#15101c';
+    const v = 0.62 - (x * 0.6 + y) / 34 + ((i + j) % 2 ? 0.05 : -0.05);
+    if (d > 14.6) return shade(gold, v);
+    return Math.abs(y + x * 0.35) < 3 ? shade(red, v) : Math.hypot(x + 5, y + 7) < 2.4 ? '#ffffff' : shade(iron, v);
+  });
+  IMG.i_borer = paint(40, (x, y, i, j) => {
+    const cone = x > -2 ? (18.5 - x) * 0.56 : 0, body = x <= -2 && x > -17 ? (x < -13 ? 6 : 9) : 0, h = Math.max(cone, body), ay = Math.abs(y);
+    if (h < 0.6 || ay > h) return null; if (ay > h - 1.4 || x < -15.6 || (x > -3 && x < -1.6)) return '#15101c';
+    const v = 0.5 - y / (h * 2.2) + ((i + j) % 2 ? 0.05 : -0.05);
+    if (x > -2) return ((x * 0.9 + y * 0.8 + 60) % 5.5) < 1.8 ? shade(gold, v) : shade(iron, v + 0.15);
+    return x > -11 && x < -6 ? shade(red, v) : shade(iron, v);
+  });
+  IMG.i_laser = paint(44, (x, y, i, j) => {
+    const d = Math.hypot(x, y), wing = Math.abs(x) > 12 && Math.abs(x) < 21 && Math.abs(y) < 7;
+    if (d < 10.5) { if (d > 9.2) return '#15101c'; if (d < 5.4) return d > 4.2 ? '#15101c' : d < 1.8 ? '#ffffff' : d < 3 ? '#ffb0c4' : '#ff4a78'; return shade(iron, 0.6 - (x * 0.6 + y) / 24 + ((i + j) % 2 ? 0.05 : -0.05)); }
+    if (wing) return Math.abs(x) > 19.8 || Math.abs(x) < 13.2 || Math.abs(y) > 5.8 || i % 4 === 0 || j % 5 === 1 ? '#15101c' : (i + j) % 7 ? '#7d3fc4' : '#c79aff';
+    return Math.abs(y) < 1.6 && Math.abs(x) < 14 ? '#74768f' : null;
+  });
+  IMG.i_super = IMG.i_giant;
+  for (const k of ['giant', 'borer', 'laser', 'super']) ASSETS['i_' + k] = IMG['i_' + k].toDataURL();
+}
+// Der Strahl vom Laser in die Burg, mit Flackern.
+function drawBeam(g, o, t, k) {
+  const a = Math.atan2(o.ty - o.y, o.tx - o.x), L = Math.hypot(o.tx - o.x, o.ty - o.y), n = 1 + Math.sin(t * 40) * 0.12 + Math.sin(t * 67) * 0.08;
+  k = Math.max(0, k);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.translate(o.x, o.y); g.rotate(a);
+  for (const [w, c] of [[46, 'rgba(255,40,110,.16)'], [28, 'rgba(255,60,120,.3)'], [15, 'rgba(255,110,160,.7)'], [7, '#fff2f6']]) { g.fillStyle = c; const h = w * k * n; g.fillRect(8, -h / 2, L - 8, h); }
+  // Zwei Lichtbänder winden sich um den Strahl.
+  for (const s of [-1, 1]) { g.fillStyle = s < 0 ? '#ffd0e0' : '#ff8ab0'; for (let x = 12; x < L; x += 6) g.fillRect(x, s * Math.sin(x * 0.045 - t * 26) * 19 * k - 1.5, 5, 3); }
+  g.restore();
+  glare(g, o.x, o.y, 60 * k * n, 'pink', 1); glare(g, o.tx, o.ty, 95 * k * n, 'pink', 1); glare(g, o.tx, o.ty, 45 * k * n, 'white', 1);
+}
+// Weicher Lichtschein, einmal je Farbe gemalt und dann nur noch vergrößert.
+const glares = {}, GLARES = { fire: ['255,240,190', '255,150,50', '220,50,30'], white: ['255,255,255', '255,250,230', '255,220,170'], pink: ['255,235,245', '255,90,150', '200,20,90'] };
+function glare(g, x, y, r, color, k) {
+  if (r <= 1 || k <= 0) return;
+  if (!glares[color]) {
+    const [c, q] = newCanvas(128, 128), m = q.createRadialGradient(64, 64, 0, 64, 64, 64), [a, b, d] = GLARES[color];
+    m.addColorStop(0, `rgba(${a},1)`); m.addColorStop(0.3, `rgba(${b},.65)`); m.addColorStop(0.65, `rgba(${d},.2)`); m.addColorStop(1, `rgba(${d},0)`);
+    q.fillStyle = m; q.fillRect(0, 0, 128, 128); glares[color] = c;
+  }
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, k); g.drawImage(glares[color], x - r, y - r, r * 2, r * 2); g.restore();
 }
 
 // Planeten und Asteroid: Grafik, zugeschnitten auf den aktuellen Umriss samt Kratern.
@@ -1980,6 +2625,79 @@ function portrait(look) {
   if (!portraits.has(look)) portraits.set(look, tinted(plain.king1 || IMG.king1, look.hue, true).toDataURL());
   return portraits.get(look);
 }
+// ---------- Weltraumkarte ----------
+// Kleiner Planet mit Burg darauf. ruin: besiegt, dann fehlt ein Teil der Mauern.
+const MINI = { w: 264, h: 580, r: 127, big: 1.45 };
+function miniWorld(blocks, look, ruin, guns = []) {
+  const [c, g] = newCanvas(MINI.w, MINI.h), mine = !look, tint = (img, red) => (mine ? img : tinted(img, look.hue, red));
+  const ball = tint(mine ? IMG.planet0 : plain.planet1 || IMG.planet1), stone = tint(mine ? TILES.stone0 : plain.stone1 || TILES.stone1), base = 0, cut = [2, 4, 3, 5, 2, 3, 1, 2];
+  g.drawImage(ball, MINI.w / 2 - MINI.r, MINI.h - MINI.r * 2 - 2, MINI.r * 2, MINI.r * 2);
+  // Die Burg ist größer als im Kampf, sonst erkennt man sie auf der Karte nicht.
+  g.save(); g.translate(MINI.w / 2, MINI.h - MINI.r * 2 + 34); g.scale(MINI.big, MINI.big);
+  let top = 0, tx = 0;
+  for (const b of blocks) {
+    if (b.hp <= 0 || (ruin && b.row >= cut[b.col])) continue;
+    const col = mine ? b.col : CFG.COLS - 1 - b.col, x = -64 + col * 16, y = base - (b.row + 1) * 16;
+    if (b.row >= top) { top = b.row; tx = x + 8; }
+    if (b.kind === 'G') { g.fillStyle = '#15101c'; g.beginPath(); g.arc(x + 8, y + 16, 9, Math.PI, 0); g.fill(); g.fillStyle = mine ? '#6fa8ff' : look.flag; g.beginPath(); g.arc(x + 8, y + 16, 7, Math.PI, 0); g.fill(); continue; }
+    g.drawImage(b.kind === 'M' ? TILES.metal : stone, (col % 4) * 16, (b.row % 4) * 16, 16, 16, x, y, 16, 16);
+    if (b.kind === 'T') { g.fillStyle = 'rgba(24,18,44,.32)'; g.fillRect(x, y, 16, 16); }
+    if ('WKD'.includes(b.kind)) { g.fillStyle = '#15101c'; g.fillRect(x + 3, y + 3, 10, 13); g.fillStyle = b.kind === 'D' ? '#7a4727' : ruin ? '#3a3850' : '#ffc94d'; g.fillRect(x + 5, y + 5, 6, b.kind === 'D' ? 11 : 8); }
+  }
+  for (const c of guns) if (c.slot === undefined) {
+    const x = -64 + (mine ? c.col : CFG.COLS - 1 - c.col) * 16 + 8, y = base - c.row * 16 - 8;
+    g.save(); g.translate(x, y); if (!mine) g.scale(-1, 1); g.rotate(-0.5); g.fillStyle = '#15101c'; g.fillRect(-6, -5, 20, 10); g.fillStyle = '#a8632f'; g.fillRect(-5, -4, 18, 7); g.fillStyle = '#e09a58'; g.fillRect(-5, -4, 18, 2); g.restore();
+  }
+  // Fahne: nach einem Sieg weht deine.
+  const y = base - (top + 1) * 16; g.fillStyle = '#15101c'; g.fillRect(tx - 1, y - 26, 3, 26); g.fillStyle = mine || ruin ? TEAM[0] : look.flag; g.fillRect(tx + 2, y - 26, 20, 12);
+  g.restore();
+  return c;
+}
+const minis = new Map();
+function miniOf(key, make) { if (!minis.has(key)) { if (minis.size > 40) minis.clear(); minis.set(key, make()); } return minis.get(key); }
+// map: { foes: [{ name, layout, look, boss, id }], at, first, me, fly }. at ist der nächste Gegner in dieser Reihe, fly läuft von 0 bis 1.
+function drawStarMap(cv, map, t) {
+  const px = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * px), h = Math.round(cv.clientHeight * px);
+  if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const g = cv.getContext('2d'), W = 1180, k = w / W, H = h / k, n = map.foes.length;
+  g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(IMG.sky, 0, 0, W, W * IMG.sky.height / IMG.sky.width);
+  g.fillStyle = 'rgba(12,8,30,.35)'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { const a = 0.3 + 0.5 * Math.abs(Math.sin(t * 0.8 + i * 1.7)); g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect((i * 197) % W, (i * 113) % H, 2, 2); }
+  // Zickzack von links nach rechts, die Burgen brauchen oben Platz.
+  const r = Math.min(36, H * 0.13), up = r * 3, low = H - r - 28, high = Math.min(low, up + 8);
+  const spot = (i) => (i < 0 ? { x: -20, y: H * 0.55 } : i >= n ? (map.end ? { x: W - 92, y: high + 4 } : { x: W + 60, y: H * 0.5 }) : { x: 148 + (i * (W - 240)) / (n - 1), y: i % 2 ? low : high });
+  const mid = (i) => { const a = spot(i - 1), b = spot(i); return i >= n && map.end ? spot(i) : i === 0 ? { x: 48, y: H * 0.55 } : { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  for (let i = 0; i < n; i++) {
+    const a = i ? spot(i - 1) : mid(0), b = spot(i), L = Math.hypot(b.x - a.x, b.y - a.y);
+    g.fillStyle = i < map.at ? '#7cf09a' : i === map.at ? '#ffd35a' : 'rgba(180,170,220,.45)';
+    for (let d = 8; d < L; d += 14) g.fillRect(Math.round(a.x + ((b.x - a.x) * d) / L) - 2, Math.round(a.y + ((b.y - a.y) * d) / L) - 2, 4, 4);
+  }
+  const put = (img, x, y, R) => { const z = R / MINI.r; g.drawImage(img, x - (MINI.w / 2) * z, y + R - MINI.h * z, MINI.w * z, MINI.h * z); };
+  const glow = (x, y, R, col) => { const c = g.createRadialGradient(x, y, R * 0.8, x, y, R * 1.6); c.addColorStop(0, col); c.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = c; g.fillRect(x - R * 2, y - R * 2, R * 4, R * 4); };
+  g.textAlign = 'center'; g.font = '20px Ballermond, monospace';
+  map.foes.forEach((f, i) => {
+    const o = spot(i), y = o.y + Math.sin(t * 0.9 + i) * 2, R = r * (f.boss ? 1.12 : 1), known = i <= map.at, won = i < map.at;
+    const img = miniOf(`${f.id}${won ? 'r' : ''}`, () => miniWorld(fromLayout(f.layout), f.look, won));
+    if (i === map.at) glow(o.x, y, R * (1.05 + Math.sin(t * 3) * 0.06), 'rgba(255,211,90,.75)');
+    if (known) put(img, o.x, y, R); else put(miniOf(f.id + 'd', () => shadowOf(img)), o.x, y, R);
+    const text = (map.first ? map.first + i + 1 + '. ' : map.numbered ? i + 1 + '. ' : '') + (known ? f.name.toUpperCase() : '???');
+    g.fillStyle = '#15101c'; g.fillText(text, o.x + 2, o.y + r * 1.12 + 22); g.fillStyle = won ? '#7cf09a' : i === map.at ? '#ffd35a' : '#a99fd0'; g.fillText(text, o.x, o.y + r * 1.12 + 20);
+  });
+  // Deine Burg fliegt auf ihrem eigenen kleinen Planeten mit.
+  const a = mid(map.at - 1), b = mid(map.at), e = map.fly < 1 && map.at > 0 ? map.fly * map.fly * (3 - 2 * map.fly) : 1, past = spot(map.at - 1), low2 = past.y > H / 2 ? past.y - r * 4.4 : past.y + r * 2.9;
+  const bow = (p, q, s) => (1 - e) ** 2 * p + 2 * (1 - e) * e * (2 * s - (p + q) / 2) + e * e * q, x = bow(a.x, b.x, past.x), y = bow(a.y, b.y, map.at ? low2 : b.y) + Math.sin(t * 1.4) * 3, R = r * 0.62;
+  if (e < 1) for (let i = 0; i < 14; i++) { const s = (t * 3 + i / 14) % 1; g.fillStyle = ['#fff0b0', '#ffb14a', '#ff6a3a'][Math.floor(s * 3)]; g.globalAlpha = 1 - s; g.fillRect(x - R - s * 60, y - 8 + ((i * 7) % 16) + Math.sin(i + t * 20) * 3, 7 - s * 4, 7 - s * 4); }
+  g.globalAlpha = 1; glow(x, y, R, 'rgba(90,180,255,.5)'); put(map.me, x, y, R);
+  if (map.end && map.at >= n) { g.drawImage(IMG.cow, x - 78, y - 14, 32, 32 * IMG.cow.height / IMG.cow.width); }
+}
+// Bild für die Auswahlkarten: nur die Burg und der obere Rand des Planeten.
+function planCard(plan, side = 0) {
+  const all = miniWorld(fromLayout(plan.layout), side ? { hue: 0, flag: '#e5484d' } : null, false, plan.cannons), [c, g] = newCanvas(230, 330);
+  g.drawImage(all, -17, -90); return c;
+}
+const miniMine = (blocks) => miniWorld(blocks, null, false);
+function shadowOf(img) { const [c, g] = newCanvas(img.width, img.height); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(28,20,58,.86)'; g.fillRect(0, 0, img.width, img.height); return c; }
 function drawBody(g, b, k) {
   const stamp = b.rim.join(), [layer, lg] = bodyLayer[k];
   if (stamp !== bodyStamp[k]) {
@@ -2040,7 +2758,11 @@ function drawCastle(g, s, p, ui, t) {
   const pl = s.players[p], alive = (c, r) => (at(pl, c, r)?.hp ?? 0) > 0;
   for (const b of pl.blocks) {
     const r = cellRect(p, b.col, b.row);
-    if (b.hp <= 0) continue;
+    if (b.hp <= 0) {
+      // Glut der Superwaffe: Hier hält noch kein Mörtel.
+      if (b.hot > s.round) { const k = 0.3 + Math.sin(t * 3 + b.col * 2 + b.row) * 0.12; g.fillStyle = `rgba(255,96,40,${k})`; g.fillRect(r.x + 1, r.y + 1, 14, 14); g.fillStyle = '#ffb14a'; for (let i = 0; i < 4; i++) if (Math.sin(t * 4 + i * 2 + b.col) > 0) g.fillRect(r.x + 2 + ((i * 5 + b.row * 3) % 12), r.y + 2 + ((i * 7 + b.col * 5) % 12), 2, 2); }
+      continue;
+    }
     const sx = (b.col * 16) % 128, sy = (((112 - b.row * 16) % 128) + 128) % 128;
     if (b.kind === 'G') { drawDome(g, r, p, pl, b, t); continue; }
     if (b.kind === 'M') g.drawImage(TILES.metal, (b.col % 4) * 16, (b.row % 4) * 16, 16, 16, r.x, r.y, 16, 16);
@@ -2160,6 +2882,7 @@ function drawSprite(g, img, x, y, flip, rot = 0) {
 
 function drawBall(g, b, t, cam) {
   let x = Math.round(b.x), y = Math.round(b.y);
+  if (b.ammo === 'fuse' || b.ammo === 'beam') return;
   if (b.ammo === 'meteor') { drawSprite(g, IMG.asteroid, x, y - 4, false, t * 4); return; }
   // Außerhalb des Bildes zeigt ein Pfeil am Rand, wo die Kugel steckt.
   const k = 1 / cam.z, left = cam.x - (CFG.W / 2) * k, right = cam.x + (CFG.W / 2) * k, top = cam.y - (CAM_Y - CFG.TOP) * k, low = cam.y + (CFG.H - 6 - CAM_Y) * k;
@@ -2168,6 +2891,11 @@ function drawBall(g, b, t, cam) {
     g.save(); g.translate(px, py); g.scale(1.7 * k, 1.7 * k); g.rotate(Math.round(Math.atan2(y - py, x - px) / (Math.PI / 4)) * (Math.PI / 4));
     for (const [c, k] of [['#15101c', 2], ['#ffd35a', 0]]) { g.fillStyle = c; for (let i = 0; i < 8 + k; i++) g.fillRect(8 + k - i - k / 2, -i, 1, i * 2 + 1); }
     g.restore(); return;
+  }
+  if (b.ammo === 'giant' || b.ammo === 'borer') {
+    const z = (b.ammo === 'giant' ? 1.6 : 1.3) * (b.weak ? 0.75 : 1);
+    glare(g, x, y, (b.ammo === 'giant' ? 85 : 50) * (1 + Math.sin(t * 25) * 0.1), 'fire', 0.85);
+    g.save(); g.translate(x, y); g.scale(z, z); drawSprite(g, IMG['i_' + b.ammo], 0, 0, false, b.ammo === 'giant' ? t * 2.5 : Math.atan2(b.vy, b.vx) || 0.01); g.restore(); return;
   }
   const small = b.part;
   // Aus der Entfernung etwas größer, damit man die Kugel nicht aus den Augen verliert.
@@ -2239,17 +2967,22 @@ function drawPlot(g, s, ui, t) {
   }
 }
 function drawPlan(g, o, t) {
-  const q = cellRect(0, o.col, o.row), text = o.ok ? (o.cost > 0 ? String(o.cost) : '+' + -o.cost) : '';
+  const q = cellRect(0, o.col, o.row), text = o.ok ? (o.cost > 0 ? String(o.cost) : o.cost < 0 ? '+' + -o.cost : '') : '';
   g.strokeStyle = o.ok ? (Math.sin(t * 7) > 0 ? '#7cf09a' : '#fff') : '#e5484d'; g.lineWidth = 2; g.strokeRect(q.x - 1, q.y - 1, 18, 18);
   if (!text) return;
   g.font = '20px Ballermond'; g.textAlign = 'center'; g.fillStyle = '#15101c'; g.fillText(text, q.x + 9, q.y - 5); g.fillStyle = o.cost > 0 ? '#ffd35a' : '#7cf09a'; g.fillText(text, q.x + 8, q.y - 6); g.textAlign = 'left';
 }
 
+// Der gegnerische Block unter dem Zeiger, mit etwas Spielraum für Finger.
+function laserTarget(s, pt) {
+  const p = 1 - s.turn;
+  return s.players[p].blocks.filter((b) => b.hp > 0).map((b) => { const r = cellRect(p, b.col, b.row); return [Math.hypot(r.x + 8 - pt.x, r.y + 8 - pt.y), b]; }).filter((e) => e[0] < 30).sort((a, b) => a[0] - b[0])[0]?.[1];
+}
 // Freie Stellen, an denen die gewählte Ware stehen kann.
 function slotTargets(s, item) {
   const p = s.turn, pl = s.players[p];
   const list = freeSlots(pl).filter((slot) => !ITEMS[item].rear || isRear(slot)).map((slot) => { const o = slotPos(s, p, slot); return { slot, ux: o.ux, uy: o.uy, x: o.x + o.ux * 14, y: o.y + o.uy * 14, label: item === 'derrick' ? '+' + slotGold(slot) : '' }; });
-  const c = item === 'cannon' && cannonSlot(pl);
+  const c = item === 'cannon' && !s.edit && cannonSlot(pl);
   if (c) { const r = cellRect(p, c.col, c.row); list.push({ x: r.x + 8, y: r.y + 6, ux: 0, uy: -1, label: '' }); }
   return list;
 }
@@ -2274,7 +3007,12 @@ function draw(g, s, ui, t) {
 
   for (const b of s.bodies) {
     if (ui.veil.has(b)) continue;
-    if (b.kind === 'moon') {
+    if (b.kind === 'laser') {
+      const on = ui.shot?.balls.some((q) => q.ammo === 'beam' && q.owner === b.owner);
+      g.fillStyle = `rgba(255,70,130,${on ? 0.3 : 0.1 + Math.sin(t * 3) * 0.04})`; g.beginPath(); g.arc(b.x, b.y, 26, 0, 7); g.fill();
+      drawSprite(g, IMG.i_laser, b.x, b.y + (on ? 0 : Math.sin(t * 1.5) * 1.5));
+      g.fillStyle = TEAM[b.owner]; for (let i = 0; i < b.left; i++) g.fillRect(Math.round(b.x) - 11 + i * 8, Math.round(b.y) - 24, 6, 4);
+    } else if (b.kind === 'moon') {
       g.fillStyle = 'rgba(240,232,190,.07)'; for (const r of [34, 27]) { g.beginPath(); g.arc(b.x, b.y, r, 0, 7); g.fill(); }
       drawSprite(g, IMG.moon, b.x, b.y);
     } else {
@@ -2310,6 +3048,16 @@ function draw(g, s, ui, t) {
   if (s.yard && ui.plan && !ui.pick) drawPlan(g, ui.plan, t);
   for (const k of ui.folk) if (!k.gone) { const h = k.hop > 0 ? Math.sin((k.hop / 1.4) * Math.PI) * 11 : 0; drawSprite(g, IMG[k.img], k.x + k.ux * h, k.y + k.uy * h, k.flip, k.a); }
 
+  for (const b of s.bombs) {
+    const on = Math.sin(t * 9) > 0, a = Math.atan2(CFG.PLANET.y - b.y, s.planets[1 - b.owner].x - b.x);
+    drawSprite(g, IMG.i_borer, b.x, b.y, false, a); g.fillStyle = on ? '#ff3b3b' : '#5e1522'; g.fillRect(Math.round(b.x) - 3, Math.round(b.y) - 3, 6, 6);
+    if (on) { g.strokeStyle = 'rgba(255,80,60,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(b.x, b.y, 24, 0, 7); g.stroke(); }
+  }
+  if (ui.shot) for (const b of ui.shot.balls) {
+    if (b.ammo === 'beam' && b.t > 0.7) { const o = s.bodies.find((q) => q.kind === 'laser' && q.owner === b.owner) || b.last; if (o) { b.last = { ...o }; drawBeam(g, o, t, Math.min(1, (2.6 - b.t) * 2, (b.t - 0.7) * 3)); } }
+    if (b.ammo === 'beam' && b.t < 0.7) { const o = s.bodies.find((q) => q.kind === 'laser' && q.owner === b.owner); if (o) { glare(g, o.x, o.y, 20 + b.t * 80, 'pink', 0.5 + b.t); glare(g, o.x, o.y, b.t * 38, 'white', 1); } }
+    if (b.ammo === 'fuse' && !b.fired) { glare(g, b.x, b.y, 30 + b.t * 60 + Math.sin(t * 45) * 8, 'fire', 0.4 + b.t * 0.5); drawSprite(g, IMG.i_borer, b.x, b.y, false, 1.3); g.strokeStyle = '#ff5040'; g.lineWidth = 3; g.beginPath(); g.arc(b.x, b.y, 60 - b.t * 34, 0, 7); g.stroke(); }
+  }
   if (ui.preview) dots(g, ui.preview, '#ffe89a', 2, 3, true);
   if (ui.shot) { if (ui.trail) dots(g, ui.trail, 'rgba(255,225,140,.75)', 4, 2); for (const b of ui.shot.balls) drawBall(g, b, t, cam); }
 
@@ -2323,6 +3071,11 @@ function draw(g, s, ui, t) {
     const d = slotPos(s, s.turn, i);
     g.strokeStyle = s.players[s.turn].king.slot === i ? '#8b93a3' : Math.sin(t * 7) > 0 ? '#ffd35a' : '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(d.x + d.ux * 15, d.y + d.uy * 15, 23, 0, 7); g.stroke();
   });
+  if (ui.pick === 'laser') {
+    const o = laserSpot(s, s.turn), b = ui.pointer && laserTarget(s, ui.pointer);
+    g.globalAlpha = 0.7; drawSprite(g, IMG.i_laser, o.x, o.y); g.globalAlpha = 1;
+    if (b) { const r = cellRect(1 - s.turn, b.col, b.row); g.strokeStyle = 'rgba(255,90,140,.7)'; g.lineWidth = 2; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(r.x + 8, r.y + 8); g.stroke(); g.setLineDash([]); g.strokeStyle = Math.sin(t * 7) > 0 ? '#ff5a8c' : '#fff'; g.strokeRect(r.x - 2, r.y - 2, 20, 20); }
+  }
   if (ui.pick === 'slot') for (const o of slotTargets(s, ui.pickItem)) {
     const on = Math.sin(t * 6) > 0;
     g.fillStyle = 'rgba(255,211,90,.22)'; g.beginPath(); g.arc(o.x, o.y, 13, 0, 7); g.fill();
@@ -2342,6 +3095,9 @@ function draw(g, s, ui, t) {
     g.strokeStyle = ok ? '#7cf09a' : '#e5484d'; g.lineWidth = 2; g.beginPath(); g.arc(ui.pointer.x, ui.pointer.y, 44, 0, 7); g.stroke();
   }
   for (const b of FX.beams) for (const [w, c] of [[7, 'rgba(90,220,255,.35)'], [3, '#e8fbff']]) { g.globalAlpha = 1 - b.t / 0.35; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.tx, b.ty); g.stroke(); }
+  g.globalAlpha = 1;
+  for (const o of FX.glows) { const q = o.t / o.life; glare(g, o.x, o.y, o.r * (0.55 + 0.45 * Math.sqrt(q)), o.color, 1 - q); }
+  for (const o of FX.rings) { const q = o.t / o.life; g.globalAlpha = 1 - q; g.strokeStyle = o.color; g.lineWidth = Math.max(1, o.w * (1 - q)); g.beginPath(); g.arc(o.x, o.y, o.to * (1 - (1 - q) ** 3), 0, 7); g.stroke(); }
   g.globalAlpha = 1;
   for (const b of FX.bits) {
     g.globalAlpha = b.smoke ? 0.55 * (1 - b.t / b.life) : Math.min(1, (b.life - b.t) * 4);
@@ -2375,6 +3131,7 @@ function draw(g, s, ui, t) {
 
 
 
+
 const $ = (q) => document.querySelector(q);
 const $$ = (q) => [...document.querySelectorAll(q)];
 const view = $('#view'), vg = view.getContext('2d');
@@ -2383,6 +3140,7 @@ function setRes(w, h) { if (view.width !== w) { view.width = w; view.height = h;
 // Verkleinert der Bildschirm das Bild, wird weich gerechnet, sonst fallen Pixel weg.
 function sharpen() { const k = (view.getBoundingClientRect().width * devicePixelRatio) / view.width; view.style.imageRendering = k < 1.45 && Math.abs(k - 1) > 0.01 ? 'auto' : 'pixelated'; }
 
+const SUB = $('#sub').textContent;
 const LEVEL_NAMES = ['Knappe', 'Ritter', 'König'];
 const SAYS = {
   miss: ['Daneben!', 'War das ein\nWarnschuss?', 'Mein Pferd zielt besser!', 'Ha! Knapp vorbei\nist auch vorbei.', 'Hast du die Augen zu?', 'Die Sterne lachen\nüber dich!'],
@@ -2409,22 +3167,22 @@ const wait = (sec) => new Promise((go) => waits.push({ at: clock + sec, go, matc
 
 // ---------- Ablauf ----------
 function startMatch(opts) {
-  match++; waits = [];
-  Object.assign(ui, { duo: !!opts.duo, camp: !!opts.camp, yard: !!opts.yard, plan: null, level: opts.camp ? foeMind(camp) : opts.level ?? 1, trails: [[], []], trail: null, preview: null, shot: null, bubble: null, pick: null, paused: false, slow: 0 });
+  flySound(null); match++; waits = []; ui.look = null;
+  Object.assign(ui, { duo: !!opts.duo, camp: !!opts.camp, yard: !!opts.yard, edit: opts.edit ?? null, plans: opts.plans || [null, null], plan: null, level: opts.camp ? foeMind(camp) : opts.level ?? 1, trails: [[], []], trail: null, preview: null, shot: null, bubble: null, pick: null, paused: false, slow: 0 });
   ui.aim = [0, 1].map(() => ({ cannon: 0, angle: 50, power: 7, ammo: 'stone', shown: 50 }));
   resetFx(); ui.veil.clear(); $('#deeds').textContent = '';
   const seed = (Math.random() * 2 ** 31) | 0;
   setLook(opts.camp ? foeOf(camp).look : null);
-  game = opts.yard ? yard(camp) : opts.camp ? battle(camp, seed) : newGame({ seed, starter: opts.starter, names: opts.duo ? ['Blau', 'Rot'] : ['Du', LEVEL_NAMES[ui.level]] });
+  game = opts.edit !== undefined ? editYard(forge.list[opts.edit]) : opts.yard ? yard(camp) : opts.camp ? battle(camp, seed) : newGame({ seed, starter: opts.starter, names: opts.duo ? ['Blau', 'Rot'] : ['Du', LEVEL_NAMES[ui.level]], setups: ui.plans.map((p) => (p ? planSetup(p) : undefined)) });
   demo = false; ui.cam = { x: CFG.W / 2, y: CAM_Y, z: 1 }; ui.view = { ...ui.cam }; setRes(CFG.W, CFG.H);
   makeFolk();
-  $('#toasts').textContent = '';
-  for (const q of ['#menu', '#result', '#paused', '#market', '#help', '#map', '#radio']) $(q).hidden = true;
-  $('#hud').hidden = false; $('#hud').classList.toggle('building', ui.yard);
+  $('#toasts').textContent = ''; $('#banner').classList.remove('go');
+  for (const q of ['#menu', '#result', '#paused', '#market', '#help', '#map', '#radio', '#forge', '#choose']) $(q).hidden = true;
+  $('#hud').hidden = false; $('#hud').classList.toggle('building', ui.yard); $('#hud').classList.toggle('editing', !!game.edit);
   $('#panel').hidden = ui.yard; $('#yard').hidden = !ui.yard;
   if (ui.yard) { music('yard'); enterYard(); } else {
-    const n = opts.camp ? camp.stage : 0;
-    music('battle', { key: [0, -2, 3, -4, 5, 2, -1, -3][n], bpm: opts.camp ? 118 + n * 5 : 0, wave: n % 2 ? 'sawtooth' : 'square' });
+    const n = opts.camp ? camp.siege?.n ?? camp.stage : 0;
+    music('battle', { key: [0, -2, 3, -4, 5, 2, -1, -3][n % 8], bpm: opts.camp ? 118 + Math.min(n, 9) * 5 : 0, wave: n % 2 ? 'sawtooth' : 'square' });
     beginTurnUi();
   }
 }
@@ -2442,30 +3200,47 @@ function makeFolk() {
   }
 }
 
-async function beginTurnUi() {
+async function beginTurnUi(again = false) {
   const id = match, pl = me();
   ui.human = ui.duo || game.turn === 0;
   ui.pick = null; ui.preview = null;
   fixAim();
+  if (again) return secondAction(id);
   if (game.half === 0) game.news.forEach((n) => toast(n));
   if (game.half === 0 && game.round >= game.rules.hail) play('alarm'); else play(game.round === 1 && game.half === 0 ? 'start' : 'turn');
   const many = ui.camp && !ui.human && foeOf(camp).plural;
   banner(ui.duo ? pl.name + ' ist dran' : ui.human ? 'Du bist dran' : pl.name + (many ? ' sind dran' : ' ist dran'));
   if (pl.note && ui.human) toast(pl.note);
+  const foe = game.players[1 - game.turn];
+  if (foe.super.gold >= CFG.SUPER.price && !foe.super.told) { foe.super.told = true; play('charged'); toast(`Achtung: Die Superwaffe von ${foe.name} ist geladen!`); }
   if (game.planets[1 - game.turn].pull > 1) toast('Schwerkraftanker! Der Planet gegenüber zieht stärker.');
   refresh();
   if (!ui.human) {
     $('#deeds').textContent = '';
     await wait(1.1); if (id !== match) return;
     const steps = shopping(() => aiShop(game, ui.level));
-    if (steps.length) toast(pl.name + (many ? ' kaufen: ' : ' kauft: ') + steps.map((o) => (o.n > 1 ? o.n + 'x ' : '') + ITEMS[o.item].name).join(', '));
+    const paid = steps.at(-1)?.item === 'super' && steps.at(-1).n, bought = steps.filter((o) => o.item !== 'super');
+    if (paid) toast(`${pl.name} ${many ? 'zahlen' : 'zahlt'} ${paid} Gold auf die Superwaffe ein`);
+    if (bought.length) toast(pl.name + (many ? ' kaufen: ' : ' kauft: ') + bought.map((o) => (o.n > 1 ? o.n + 'x ' : '') + ITEMS[o.item].name).join(', '));
     // Ein Einkauf nach dem anderen, damit man sieht und hört, was dazukommt.
     for (const o of steps) { reveal(o); await wait(Math.max(0.42, Math.min(0.75, 3.6 / steps.length))); if (id !== match) return; }
     ui.veil.clear(); refresh();
+    await computerActs(id, 0.4);
+  }
+}
+// Nach der Superwaffe ist noch ein normaler Schuss frei.
+async function secondAction(id) {
+  banner('Noch ein Schuss!'); refresh();
+  if (!ui.human) await computerActs(id, 1);
+}
+async function computerActs(id, pause) {
+  const pl = me();
+  {
     const angles = game.plates.map((q) => q.a), act = aiAction(game, ui.level);
     game.plates.forEach((q, i) => { if (q.a !== angles[i]) { play('tick'); floatText(q.x, q.y - 16, 'GEDREHT', '#8dff5a'); } });
-    await wait(0.4); if (id !== match) return;
-    if (act.type === 'fire') {
+    await wait(pause); if (id !== match) return;
+    if (act.type === 'laser') { deed('laser', 0, 'act'); banner('Laser!'); await wait(0.9); if (id !== match) return; shootLaser(act.col, act.row); } else if (act.type === 'fire') {
+      if (SUPERS[act.ammo]) banner(SUPERS[act.ammo].name + '!');
       deed(act.ammo, 0, 'act');
       Object.assign(aim(), { cannon: act.cannon, angle: act.angle, power: act.power, ammo: act.ammo });
       await wait(0.9); if (id !== match) return;
@@ -2476,7 +3251,7 @@ async function beginTurnUi() {
 
 // Was hat sich durch den Einkauf verändert? Neues bleibt verhüllt, bis es an der Reihe ist.
 function shopping(run) {
-  const p = game.turn, pl = me(), hp = new Map(pl.blocks.map((b) => [b, b.hp])), old = new Set([...pl.cannons, ...pl.extras.filter(Boolean), ...game.plates, ...game.bodies]), der = [...pl.derricks], had = { shield: pl.shield, anchor: pl.anchorOn };
+  const p = game.turn, pl = me(), hp = new Map(pl.blocks.map((b) => [b, b.hp])), old = new Set([...pl.cannons, ...pl.extras.filter(Boolean), ...game.plates, ...game.bodies]), der = [...pl.derricks], had = { shield: pl.shield, anchor: pl.anchorOn, fund: pl.super.gold };
   const steps = [], add = (item, spot, veil) => { let o = steps.find((k) => k.item === item); if (!o) steps.push(o = { item, n: 0, spots: [], veil: [] }); o.n++; if (spot) o.spots.push(spot); if (veil) { o.veil.push(veil); ui.veil.add(veil); } };
   const got = run(), up = (o, h) => ({ x: o.x + o.ux * h, y: o.y + o.uy * h });
   const gate = { x: CFG.CASTLE_X[p] + 64, y: CFG.GROUND - pl.rows * 8 };
@@ -2494,6 +3269,7 @@ function shopping(run) {
     add(k, spot || (k === 'repair' ? null : gate), veil);
   }
   if (pl.anchorOn && !had.anchor) steps.push({ item: 'anchor', n: 1, spots: [up(slotPos(game, p, extraSlot(pl, 'anchor')), 15)], veil: [], use: true });
+  if (pl.super.gold > had.fund) steps.push({ item: 'super', n: pl.super.gold - had.fund, spots: [], veil: [] });
   return steps;
 }
 const itemArt = (k) => ICONS[k] || 'i_' + k;
@@ -2501,22 +3277,29 @@ function reveal(o) {
   o.veil.forEach((v) => ui.veil.delete(v));
   play('b_' + o.item); deed(o.item, o.n);
   const s = o.spots[0] || { x: CFG.CASTLE_X[game.turn] + 64, y: CFG.GROUND - 60 };
-  popItem(IMG[itemArt(o.item)], s.x, s.y, (o.n > 1 ? o.n + 'x ' : '') + (o.use ? 'ANKER AKTIV' : ITEMS[o.item].name.toUpperCase()));
+  popItem(IMG[itemArt(o.item)], s.x, s.y, o.item === 'super' ? `+${o.n} SUPERWAFFE` : (o.n > 1 ? o.n + 'x ' : '') + (o.use ? 'ANKER AKTIV' : ITEMS[o.item].name.toUpperCase()));
   for (const q of o.spots) addBits(12, q.x, q.y, { speed: 45, life: 0.7, colors: ['#ffd35a', '#fff'] });
   settleFolk();
 }
 // Die Liste am Rand bleibt stehen, bis der Gegner wieder dran ist.
 function deed(item, n, cls = '') {
   const d = document.createElement('div'), im = document.createElement('img'); d.className = cls; im.src = ASSETS[itemArt(item)]; im.alt = '';
-  d.append(cls ? 'Schuss' : n > 1 ? n + 'x' : '', im); $('#deeds').append(d);
+  d.append(cls ? (SUPERS[item] ? 'Super!' : 'Schuss') : item === 'super' ? '+' + n : n > 1 ? n + 'x' : '', im); $('#deeds').append(d);
 }
 
 function fixAim() {
   const pl = me(), a = aim();
   if (a.cannon >= pl.cannons.length) a.cannon = 0;
-  if (!pl.ammo[a.ammo]) a.ammo = ['stone', 'split', 'drill', 'steer'].find((k) => pl.ammo[k]) || 'stone';
+  if (SUPERS[a.ammo] ? cannotSuper(game) : !pl.ammo[a.ammo]) a.ammo = ['stone', 'split', 'drill', 'steer'].find((k) => pl.ammo[k]) || 'stone';
 }
 
+function shootLaser(col, row) {
+  const shot = fireLaser(game, col, row);
+  if (!shot) return false;
+  Object.assign(ui, { shot, trail: null, preview: null, pick: null, summary: { foe: 0, own: 0, moon: 0, shield: 0 } });
+  play('beam'); refresh();
+  return true;
+}
 function shoot() {
   const a = aim(), pl = me(), c = pl.cannons[a.cannon];
   const shot = fire(game, a);
@@ -2525,7 +3308,7 @@ function shoot() {
   a.shown = a.angle;
   ui.shot = shot; ui.trail = []; ui.preview = null; ui.pick = null; ui.summary = { foe: 0, own: 0, moon: 0, shield: 0 };
   $('#banner').classList.remove('go');
-  play('fire'); FX.shake = 4;
+  play(SUPERS[a.ammo] ? 'bigfire' : 'fire'); if (SUPERS[a.ammo]) superMuzzle(m.x, m.y, m.dx, m.dy); else FX.shake = 4;
   if (a.ammo === 'steer' && ui.human) toast('Tippe ins All: Dorthin bekommt die Kugel einen Schub.');
   addBits(16, m.x, m.y, { speed: 40, vx: m.dx * 70, vy: m.dy * 70, g: -8, life: 0.9, size: 4, colors: ['#e8e2ee', '#a59fb0', '#ffd35a'], smoke: true });
   for (const k of ui.folk) if (k.img === 'knight' && k.p === game.turn) k.hop = 1.4;
@@ -2536,7 +3319,11 @@ function shoot() {
 function onEvents(evs) {
   for (const e of evs) {
     const sum = ui.summary;
-    if (e.type === 'boom') { boomFx(e.x, e.y, e.r); play('boom'); scare(e.x, e.y, e.r); }
+    if (e.type === 'boom') {
+      const big = e.r > 20 && (e.ammo === 'giant' || e.ammo === 'borer');
+      if (big) { superBoom(e.x, e.y, e.ammo, game.planets[e.x < CFG.W / 2 ? 0 : 1]); ui.slow = Math.max(ui.slow || 0, 0.6); ui.look = { x: e.x, y: e.y - 30, z: 1.7, left: 2.2 }; } else { boomFx(e.x, e.y, e.r); if (e.r > 25) FX.flash = Math.max(FX.flash, 0.5); }
+      play(big && e.ammo === 'borer' ? 'blast' : e.r > 25 || big ? 'bigboom' : e.ammo === 'beam' ? 'sear' : 'boom'); scare(e.x, e.y, e.r);
+    }
     if (e.type === 'block') { rubbleFx(e.x, e.y, e.kind, e.fall); if (sum) e.p === game.turn ? sum.own++ : sum.foe++; ui.crumble = true; }
     if (e.type === 'crack' && sum) e.p === game.turn ? sum.own++ : sum.foe++;
     if (e.type === 'cannon') { rubbleFx(e.x, e.y, 'M'); floatText(e.x, e.y - 10, 'KANONE WEG!', '#ffb36b'); }
@@ -2550,10 +3337,13 @@ function onEvents(evs) {
     if (e.type === 'zap') { play('metal'); FX.beams.push({ x: e.fromX, y: e.fromY, tx: e.x, ty: e.y, t: 0 }); boomFx(e.x, e.y, 10); floatText(e.x, e.y - 14, 'ABGEFANGEN!', '#8cebff'); }
     if (e.type === 'absorb') { play('shield'); addBits(26, e.x, e.y, { speed: 80, g: 0, life: 0.9, size: 2, colors: ['#8cebff', '#ffffff', '#4ac3e8'] }); floatText(e.x, e.y - 8, 'ABGEWEHRT!', '#8cebff'); if (sum) sum.shield++; }
     if (e.type === 'moon' && sum) sum.moon++;
-    if (e.type === 'sat') { play('sat'); rubbleFx(e.x, e.y, 'M'); floatText(e.x, e.y - 14, 'SATELLIT ZERSTÖRT', '#ffd35a'); }
+    if (e.type === 'sat') { play('sat'); rubbleFx(e.x, e.y, 'M'); floatText(e.x, e.y - 14, e.kind === 'laser' ? 'LASER ZERSTÖRT!' : 'SATELLIT ZERSTÖRT', '#ffd35a'); }
     if (e.type === 'ship') { sendFloating(IMG.ship, e.x, e.y); play('coin'); floatText(e.x, e.y - 20, '+' + e.gold + ' GOLD BEUTE', '#ffd35a'); }
     if (e.type === 'rock') rubbleFx(e.x, e.y, 'S');
     if (e.type === 'rockGone') { play('crumble'); for (let i = 0; i < 5; i++) rubbleFx(e.x + (i - 2) * 9, e.y + (i % 2) * 12, 'S', true); floatText(e.x, e.y - 14, 'ASTEROID ZERBRÖSELT!', '#c9bdf0'); }
+    if (e.type === 'stuck') { play('stuck'); floatText(e.x, e.y - 26, 'TICK... TICK...', '#ff9a96'); toast('Der Bohrer steckt fest. Er explodiert nach dem nächsten Gegnerzug!'); if (sum) sum.foe++; }
+    if (e.type === 'flee') { play('thrust'); addBits(16, e.x, e.y, { speed: 60, life: 0.6, colors: ['#ffd35a', '#fff'] }); addBits(16, e.tx, e.ty, { speed: 60, life: 0.9, colors: ['#ffd35a', '#fff'] }); floatText(e.tx, e.ty - 26, 'KÖNIG FLIEHT!', '#ffd35a'); toast(`${game.players[e.p].name}: ${e.ruin ? 'Keine Kammer mehr! Der König hockt in den Trümmern.' : 'Der König flieht in eine andere Kammer.'}`); }
+    if (e.type === 'laserEnd') { addBits(20, e.x, e.y, { speed: 60, g: 0, life: 0.8, colors: ['#ff5a8c', '#ffffff'] }); floatText(e.x, e.y - 24, 'LASER AUSGEBRANNT', '#ffb0c4'); }
     if (e.type === 'lost') addBits(10, e.x, e.y, { speed: 30, g: 0, life: 0.6, colors: ['#ffd35a', '#ff9a3c'] });
     if (e.type === 'split') { play('split'); addBits(8, e.x, e.y, { speed: 50, g: 20, life: 0.4, colors: ['#ff9a9a', '#ffd35a'] }); }
     if (e.type === 'twin') { play('king'); FX.flash = 0.7; ui.slow = 0.8; sendFloating(IMG['king' + e.p], e.x, e.y); floatText(e.x, e.y - 14, 'EIN ZWILLING WEG!', '#ffd35a'); if (sum) sum.twin = true; }
@@ -2587,10 +3377,12 @@ function say(p, kind) {
 }
 
 async function shotDone() {
-  const id = match, hail = game.phase === 'hail', sum = ui.summary;
+  const id = match, hail = game.phase !== 'shot', sum = ui.summary;
   ui.shot = null; settleFolk(); refresh();
-  if (!hail) { const list = ui.trails[game.turn]; list.push(ui.trail); if (list.length > 3) list.shift(); }
+  if (!hail && ui.trail) { const list = ui.trails[game.turn]; list.push(ui.trail); if (list.length > 3) list.shift(); }
   ui.trail = null;
+  // Nach einer Superwaffe erst die Explosion zeigen, dann reden.
+  if (ui.look) { await wait(1.6); if (id !== match) return; }
   if (!hail && sum && !game.players.some((p) => p.kingHit)) say(1 - game.turn, sum.twin ? 'twin' : sum.shield ? 'shield' : sum.foe ? 'hurt' : sum.own ? 'self' : sum.moon ? 'moon' : 'miss');
   ui.summary = null;
   await wait(game.players.some((p) => p.kingHit) ? 2.6 : hail ? 1 : 1.5);
@@ -2601,12 +3393,16 @@ async function endTurn() {
   const id = match;
   ui.human = false; ui.preview = null; refresh();
   await wait(0.35); if (id !== match) return;
-  const hail = finishTurn(game);
-  if (hail) {
+  const again = game.again, hail = finishTurn(game);
+  if (hail && game.phase === 'after') {
+    const beam = hail.balls.some((b) => b.ammo === 'beam');
+    banner(hail.balls.some((b) => b.ammo === 'fuse') ? 'Der Bohrer zündet!' : 'Der Laser brennt weiter!'); refresh();
+    await wait(0.9); if (id === match) { play(beam ? 'beam' : 'fuse'); ui.trail = null; ui.shot = hail; refresh(); }
+  } else if (hail) {
     banner('Asteroidenhagel!'); play('alarm'); refresh();
     await wait(1.2); if (id === match) { ui.trail = null; ui.shot = hail; refresh(); }
   } else if (game.phase === 'over') showResult();
-  else beginTurnUi();
+  else beginTurnUi(again && game.phase === 'turn');
 }
 function kingMoved() { play('turn'); toast(me().name + ': Der König zieht um'); ui.pick = null; if (ui.yard) { game.phase = 'turn'; refresh(); } else endTurn(); }
 
@@ -2620,45 +3416,72 @@ function showResult() {
   $('#rText').textContent = `${why} Runde ${game.round}, ${game.players[0].shots + game.players[1].shots} Schüsse.`;
   $('#rAgain').textContent = ui.camp ? 'Weiter' : 'Revanche'; $('#rMenu').hidden = ui.camp;
   if (ui.camp) {
-    const foe = foeOf(camp), r = settle(camp, game); saveCamp(); ui.outcome = r;
+    const foe = foeOf(camp), top = siege.best, r = settle(camp, game); saveCamp(); ui.outcome = r;
     if (!draw) $('#rKing').src = w ? portrait(foe.look) : ASSETS.king0;
     $('#rText').textContent = why.replace('Der gegnerische König', foe.title).replace(' wurde', foe.plural && w === 0 ? ' wurden' : ' wurde').replace(' treibt', foe.plural && w === 0 ? ' treiben' : ' treibt')
-      + (r.won ? ` Beute: ${r.loot} Gold. Dein Bauplatz wächst.` : r.draw ? ' Niemand verliert Gold. Der Kampf wird wiederholt.' : ` Du verlierst ${r.lost} Gold.`)
-      + (r.help ? ' Dein Volk hat die Burg wieder aufgebaut!' : r.broken ? ` ${r.broken} ${r.broken === 1 ? 'Block ist' : 'Blöcke sind'} beschädigt.` : '');
+      + (camp.siege && r.won ? ` Beute: ${r.loot} Gold. Sieg Nummer ${camp.siege.n}${camp.siege.n > top ? ', neuer Rekord!' : '.'}` : camp.siege && !r.draw ? ` Dein Lauf endet nach ${wins(camp.siege.n)}.` : r.won ? ` Beute: ${r.loot} Gold. Dein Bauplatz wächst.` : r.draw ? ' Niemand verliert Gold. Der Kampf wird wiederholt.' : ` Du verlierst ${r.lost} Gold.`)
+      + (r.help ? ' Dein Volk hat die Burg wieder aufgebaut!' : r.broken && !camp.siege?.over ? ` ${r.broken} ${r.broken === 1 ? 'Block ist' : 'Blöcke sind'} beschädigt.` : '');
   }
   $('#result').hidden = false; $('#market').hidden = true; $('#rAgain').focus({ focusVisible: false });
 }
 function toMenu() {
   $('#deeds').textContent = ''; ui.veil.clear();
-  holdSound(false); match++; waits = []; demo = true; game = null; ui.shot = null; ui.paused = false; ui.bubble = null; resetFx();
-  for (const q of ['#hud', '#result', '#paused', '#market', '#help', '#mLevel', '#map', '#radio']) $(q).hidden = true;
-  $('#menu').hidden = false; $('#mMain').hidden = false; music('map');
+  holdSound(false); flySound(null); match++; waits = []; demo = true; game = null; ui.shot = null; ui.paused = false; ui.bubble = null; resetFx();
+  for (const q of ['#hud', '#result', '#paused', '#market', '#help', '#mLevel', '#map', '#radio', '#forge', '#choose']) $(q).hidden = true;
+  $('#menu').hidden = false; $('#mMain').hidden = false; $('#sub').textContent = SUB; showSiege(); music('map');
 }
 
 // ---------- Feldzug ----------
-let camp = null, radioNext = null;
-const saveCamp = () => store.set('feldzug', pack(camp));
+// camp ist, was gerade gespielt wird: der Feldzug (story) oder ein Lauf der Belagerung (siege.run).
+let camp = null, story = null, radioNext = null, starMap = null;
+const siege = unpackSiege(store.get('belagerung') || ''), wins = (n) => `${n} ${n === 1 ? 'Sieg' : 'Siegen'}`;
+const loadStory = () => (story ??= unpack(store.get('feldzug') || '') || newCampaign());
+const saveSiege = () => store.set('belagerung', packSiege(siege));
+function saveCamp() {
+  if (camp.siege) { siege.run = camp; siege.best = Math.max(siege.best, camp.siege.n); saveSiege(); return; }
+  store.set('feldzug', pack(camp));
+  if (finished(camp)) { siege.castle = structuredClone(camp); saveSiege(); }
+}
+const siegeOpen = () => { if (finished(loadStory()) && !siege.castle) siege.castle = structuredClone(story); return !!siege.castle; };
+function showSiege() {
+  const open = siegeOpen(), c = loadStory();
+  for (const [q, text] of [['#bSiege', siege.best ? 'Rekord ' + siege.best : 'Endlos weiter'], ['#bForge', 'Eigene Burgen']]) { $(q).classList.toggle('locked', !open); $(q + ' small').textContent = open ? text : 'Feldzug abschließen'; }
+  $('#campNote').textContent = finished(c) ? 'Geschafft!' : c.intro ? `Kampf ${c.stage + 1}: ${FOES[c.stage].name}` : 'Finde die Krone!';
+}
+function startSiege() { camp = newSiege(siege.castle, (Math.random() * 2 ** 31) | 0); siege.runs++; saveCamp(); toMap(); }
+function openSiege() {
+  if (!siegeOpen()) { play('no'); $('#sub').textContent = 'Die Belagerung öffnet sich, wenn du den Feldzug geschafft hast.'; return; }
+  if (siege.run) { camp = siege.run; toMap(); } else startSiege();
+}
 async function openCampaign() {
-  camp ??= unpack(store.get('feldzug') || '') || newCampaign();
+  camp = loadStory();
   if (!camp.intro) { await radio(INTRO); camp.intro = true; saveCamp(); }
   toMap();
 }
-function toMap() {
+function toMap(fly = false) {
   toMenu(); $('#menu').hidden = true; $('#map').hidden = false; music('map');
   const done = finished(camp), f = foeOf(camp), pl = camp.me;
-  $('#cGold').textContent = pl.gold + ' Gold';
-  $('#route').replaceChildren(...FOES.map((o, i) => {
-    const d = document.createElement('div'), s = document.createElement('span'), im = document.createElement('img');
-    d.className = i < camp.stage ? 'won' : i === camp.stage ? 'next' : 'later'; s.style.background = o.look.flag; im.src = portrait(o.look); im.alt = ''; s.append(im); d.append(s, i <= camp.stage ? o.name : '???'); return d;
-  }));
-  $('#fKing').src = done ? ASSETS.cow : portrait(f.look);
+  $('#cGold').textContent = pl.gold + ' Gold'; $('#cTitle').textContent = camp.siege ? 'Belagerung' : 'Feldzug';
+  const at = camp.siege ? camp.siege.n : camp.stage, first = camp.siege ? Math.floor(at / 8) * 8 : 0;
+  const foes = FOES.map((_, i) => ({ ...foeAt(camp, first + i), id: (camp.siege ? camp.siege.seed + '/' : 'f') + (first + i) }));
+  fly = fly && !matchMedia('(prefers-reduced-motion:reduce)').matches; if (fly) play('thrust');
+  starMap = { foes, at: at - first, first, numbered: !!camp.siege, end: !camp.siege, me: miniMine(pl.blocks), fly: 1, start: performance.now() - (fly ? 0 : 9999) };
+
+  $('#fKing').src = done && !camp.siege ? ASSETS.cow : portrait(f.look);
   $('#fName').textContent = done ? 'Geschafft!' : `${camp.stage + 1}. ${f.title}`;
   $('#fTrait').textContent = done ? 'Alle Könige sind besiegt, Kaiserin Berta grast in Frieden.' : f.trait;
   $('#fFresh').textContent = done ? '' : 'Neu: ' + f.fresh;
   $('#fLoot').textContent = done ? `${camp.wins} Siege, ${camp.losses} Niederlagen` : `Beute: ${f.loot} Gold` + (camp.tries ? `, Versuch ${camp.tries + 1}` : '');
   const n = broken(pl).length;
   $('#cState').textContent = n ? `Deine Burg: ${n} ${n === 1 ? 'Block' : 'Blöcke'} beschädigt, alles flicken kostet ${repairSum(pl)} Gold.` : (camp.tries >= CAMP.HELP_FROM ? 'Dein Volk hat alles wieder aufgebaut. ' : 'Deine Burg ist heil. ') + `Bauplatz: ${camp.rows} Reihen hoch.`;
-  $('#cGo').hidden = done; $('#cNew').textContent = 'Neu beginnen'; $('#cNew').dataset.sure = '';
+  $('#cGo').textContent = done ? 'Belagerung!' : 'Kampf!'; $('#cYard').hidden = false; $('#cNew').hidden = false; $('#cNew').textContent = 'Neu beginnen'; $('#cNew').dataset.sure = '';
+  if (camp.siege) {
+    const { n: k, over } = camp.siege;
+    $('#fName').textContent = over ? (camp.losses ? 'Deine Burg ist gefallen' : 'Lauf beendet') : `${k + 1}. ${f.title}`; $('#fTrait').textContent = over ? (camp.losses ? `${f.title} war zu stark.` : 'Du hast den Lauf beendet.') : f.trait;
+    $('#fFresh').textContent = over ? '' : 'Ort: ' + f.place; $('#fLoot').textContent = over ? `Dein Lauf: ${k} Siege, Rekord: ${siege.best}` : `Beute: ${f.loot} Gold, Rekord: ${siege.best}`;
+    if (over) $('#cState').textContent = 'Ein neuer Lauf beginnt mit einer heilen Kopie deiner Burg aus dem Feldzug.';
+    $('#cGo').textContent = over ? 'Neuer Lauf' : 'Kampf!'; $('#cYard').hidden = over; $('#cNew').hidden = over; $('#cNew').textContent = 'Lauf beenden';
+  }
 }
 // Funkspruch: Zeile für Zeile, weiter mit Knopf, Leertaste oder Eingabe.
 async function radio(lines, foe) {
@@ -2672,23 +3495,24 @@ async function radio(lines, foe) {
   $('#radio').hidden = true;
 }
 async function campFight() {
+  if (camp.siege ? camp.siege.over : finished(camp)) { if (camp.siege) startSiege(); else openSiege(); return; }
   const f = foeOf(camp);
   if (!camp.tries) await radio(f.before, f);
   startMatch({ camp: true });
 }
 async function campNext() {
-  const { won, stage } = ui.outcome;
+  const { won, foe } = ui.outcome;
   toMenu(); $('#menu').hidden = true;
-  if (won) await radio(FOES[stage].after, FOES[stage]);
-  if (won && finished(camp)) { play('finale'); await radio(EPILOG); }
-  toMap();
+  if (won) await radio(foe.after, foe);
+  if (won && !camp.siege && finished(camp)) { play('finale'); await radio(EPILOG); }
+  toMap(won);
 }
 function surrender() { settle(camp, game, true); saveCamp(); toMap(); }
 
 // ---------- Werft ----------
 function enterYard() {
-  ui.human = true; ui.tool = broken(me()).length ? 'fix' : 'S';
-  ui.view = { x: CFG.PLANET.x[0], y: CFG.GROUND - camp.rows * 8, z: 2.2 }; clampCam(ui.view); ui.cam = { ...ui.view };
+  ui.human = true; ui.tool = broken(me()).length ? 'fix' : 'S'; ui.undo = []; ui.kept = null; $('#yMarket').textContent = game.edit ? 'Bauten' : 'Markt'; $('#tBack').textContent = game.edit ? 'Geld zurück' : 'Hälfte zurück';
+  ui.view = { x: CFG.PLANET.x[0], y: CFG.GROUND - game.limit * 8, z: 2.2 }; clampCam(ui.view); ui.cam = { ...ui.view };
   refresh();
 }
 const cellAt = (pt) => ({ col: Math.floor((pt.x - CFG.CASTLE_X[0]) / 16), row: Math.floor((CFG.GROUND - pt.y) / 16) });
@@ -2713,8 +3537,8 @@ function yardTap(pt) {
 function setTool(t) { if (!canAct()) return; ui.tool = t; ui.pick = null; ui.plan = null; play('click'); refresh(); }
 function refreshYard() {
   const pl = me(), sum = repairSum(pl);
-  saveYard(camp, game); saveCamp();
-  $('#round').textContent = 'Werft'; $('#wind').textContent = `${camp.rows} Reihen`;
+  if (game.edit) keepPlan(); else { saveYard(camp, game); saveCamp(); }
+  $('#round').textContent = game.edit ? 'Burg-Editor' : 'Werft'; $('#wind').textContent = game.edit ? `Budget ${EDIT.BUDGET}` : `${camp.rows} Reihen`; $('#yUndo').disabled = !ui.undo.length;
   for (const b of $$('[data-tool]')) b.classList.toggle('on', b.dataset.tool === ui.tool && !ui.pick);
   $('#yAll').disabled = !sum; $('#yAll em').textContent = sum ? sum + ' Gold' : 'Nichts kaputt'; $('#yKing').classList.toggle('on', ui.pick === 'king');
 }
@@ -2722,14 +3546,87 @@ for (const b of $$('[data-tool]')) b.onclick = () => setTool(b.dataset.tool);
 $('#yAll').onclick = () => { if (!canAct()) return; const n = repairAll(game); play(n ? 'b_repair' : 'no'); if (repairSum(me())) toast(n ? 'Für mehr reicht das Gold nicht.' : 'Dafür reicht das Gold nicht.'); makeFolk(); refresh(); };
 $('#yMarket').onclick = () => toggleMarket(true);
 $('#yKing').onclick = toggleKing;
-$('#yDone').onclick = () => { play('click'); toMap(); };
+$('#yDone').onclick = () => { play('click'); leaveYard(); };
+$('#yUndo').onclick = undo;
 $('#cYard').onclick = () => { unlockSound(); play('click'); startMatch({ yard: true }); };
 $('#cGo').onclick = () => { unlockSound(); play('click'); campFight(); };
 $('#cMenu').onclick = () => { play('click'); toMenu(); };
 $('#cNew').onclick = (e) => {
   const b = e.currentTarget; play('click');
-  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Wirklich? Alles weg!'; return; }
-  camp = newCampaign(); saveCamp(); $('#map').hidden = true; openCampaign();
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = camp.siege ? 'Wirklich beenden?' : 'Wirklich? Alles weg!'; return; }
+  if (camp.siege) { camp.siege.over = true; saveCamp(); toMap(); return; }
+  if (siegeOpen() && ownPlans().length) chooseFor({ story: true }); else restart(newCampaign());
+};
+function restart(c) { camp = story = c; saveCamp(); $('#map').hidden = true; $('#choose').hidden = true; openCampaign(); }
+
+// ---------- Burg-Editor ----------
+const forge = { list: unpackPlans(store.get('burgen') || ''), at: 0 }, choice = [-1, -1];
+const saveForge = () => store.set('burgen', packPlans(forge.list));
+const ownPlans = () => forge.list.map((p, i) => (p ? i : -1)).filter((i) => i >= 0);
+// Jede Änderung wird sofort gespeichert, der Stand davor wandert auf den Stapel für „Zurück“.
+function keepPlan() {
+  const p = readPlan(me(), forge.list[ui.edit].name), now = JSON.stringify(p);
+  if (ui.kept === now) return;
+  if (ui.kept) { ui.undo.push(ui.kept); if (ui.undo.length > 200) ui.undo.shift(); }
+  ui.kept = now; forge.list[ui.edit] = p; saveForge();
+}
+function undo() {
+  if (!canAct() || !game.edit || !ui.undo.length) return;
+  const was = ui.undo.pop(); ui.kept = was; forge.list[ui.edit] = JSON.parse(was); saveForge();
+  game = editYard(forge.list[ui.edit]); ui.pick = null; ui.plan = null; play('click'); makeFolk(); refresh();
+}
+function leaveYard() { if (game.edit) openForge(); else toMap(); }
+function openForge() {
+  if (!siegeOpen()) { play('no'); $('#sub').textContent = 'Der Burg-Editor öffnet sich, wenn du den Feldzug geschafft hast.'; return; }
+  toMenu(); $('#menu').hidden = true; $('#forge').hidden = false; drawForge();
+}
+function card(plan, name, note, on, side, go) {
+  const b = document.createElement('button'), t = document.createElement('b'); t.textContent = name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  if (plan) b.append(planCard(plan, side)); else { const i = document.createElement('i'); i.textContent = '+'; b.append(i); }
+  b.append(t); if (note) { const s = document.createElement('small'); s.textContent = note; b.append(s); }
+  b.onclick = () => { play('click'); go(); }; return b;
+}
+function drawForge() {
+  const p = forge.list[forge.at];
+  $('#gCards').replaceChildren(...forge.list.map((q, i) => card(q, q ? q.name : 'Neue Burg', q ? worth(q) + ' Gold' : '', i === forge.at, 0, () => { nameDone(); forge.at = i; drawForge(); })));
+  $('#gInfo').textContent = `Budget ${EDIT.BUDGET} Gold je Burg`;
+  for (const q of ['#gName', '#gDel', '#gEdit']) $(q).hidden = !p; for (const q of ['#gSmall', '#gStd']) $(q).hidden = !!p;
+  $('#gText').value = p ? p.name : ''; $('#gText').maxLength = EDIT.NAME; $('#gDel').textContent = 'Löschen'; $('#gDel').dataset.sure = '';
+}
+function nameDone() { const p = forge.list[forge.at], n = p && cleanName($('#gText').value, forge.at); if (p && n !== p.name) { p.name = n; saveForge(); } }
+function newPlan(from) { forge.list[forge.at] = { ...structuredClone(from), name: `Burg ${forge.at + 1}` }; saveForge(); startMatch({ yard: true, edit: forge.at }); }
+$('#gText').onchange = () => { nameDone(); drawForge(); };
+$('#gText').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') e.currentTarget.blur(); };
+$('#gSmall').onclick = () => { play('click'); newPlan(SMALL); };
+$('#gStd').onclick = () => { play('click'); newPlan(STANDARD); };
+$('#gEdit').onclick = () => { play('click'); nameDone(); startMatch({ yard: true, edit: forge.at }); };
+$('#gMenu').onclick = () => { play('click'); nameDone(); toMenu(); };
+$('#gDel').onclick = (e) => {
+  const b = e.currentTarget; play('click');
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Wirklich löschen?'; return; }
+  forge.list[forge.at] = null; saveForge(); drawForge();
+};
+// Burgwahl vor dem Duell und beim Neustart der Story. Ohne eigene Burgen geht es sofort los.
+let plansFor = null;
+function chooseFor(opts) {
+  if (!siegeOpen() || !ownPlans().length) { startMatch(opts); return; }
+  plansFor = opts; $('#menu').hidden = true; $('#map').hidden = true; $('#choose').hidden = false; drawChoose();
+}
+function drawChoose() {
+  const o = plansFor, names = o.duo ? ['Blau', 'Rot'] : [o.story ? 'Deine Startburg' : 'Deine Burg', 'Burg von: ' + LEVEL_NAMES[o.level]], first = o.story ? 'Startburg' : STANDARD.name;
+  for (const side of [0, 1]) {
+    if (!forge.list[choice[side]]) choice[side] = -1;
+    const off = side && o.story; $('#oName' + side).hidden = $('.row' + side).hidden = !!off; if (off) continue;
+    $('#oName' + side).textContent = names[side];
+    $('.row' + side).replaceChildren(...[-1, ...ownPlans()].map((i) => card(i < 0 ? (o.story ? readPlan(newCampaign().me, first) : STANDARD) : forge.list[i], i < 0 ? first : forge.list[i].name, '', choice[side] === i, side, () => { choice[side] = i; drawChoose(); })));
+  }
+  $('#oTitle').textContent = o.story ? 'Neuer Feldzug' : 'Wähle die Burgen'; $('#oGo').textContent = o.story ? 'Los!' : 'Kampf!';
+  $('#oNote').textContent = o.story ? 'Eigene Burgen sind viel stärker als die Startburg, die ersten Kämpfe werden leicht.' : '';
+}
+$('#oBack').onclick = () => { play('click'); if (plansFor.story) toMap(); else toMenu(); };
+$('#oGo').onclick = () => {
+  unlockSound(); play('click'); const o = plansFor, p = choice.map((i) => forge.list[i] ?? null);
+  if (o.story) restart(p[0] ? planCampaign(p[0]) : newCampaign()); else startMatch({ ...o, plans: p });
 };
 $('#sNext').onclick = () => { unlockSound(); const go = radioNext; radioNext = null; go?.(); };
 
@@ -2747,7 +3644,7 @@ function refresh() {
   game.players.forEach((p, i) => {
     const e = $('#side' + i);
     e.classList.toggle('on', game.turn === i && game.phase !== 'hail');
-    e.querySelector('.nm').textContent = p.name; e.querySelector('.gold').textContent = p.gold; e.querySelector('.folk').textContent = p.people; e.querySelector('.pow').textContent = p.powder;
+    e.querySelector('.nm').textContent = p.name; e.querySelector('.gold').textContent = p.gold; e.querySelector('.folk').textContent = p.people; e.querySelector('.pow').textContent = p.powder; drawFund(e.querySelector('.sup'), p);
   });
   if (ui.yard) { refreshYard(); if (!$('#market').hidden) drawMarket(); return; }
   $('#round').textContent = 'Runde ' + game.round;
@@ -2765,20 +3662,42 @@ function refresh() {
     $('#bFire').textContent = pl.cannons.length ? 'Feuer!' : 'Warten'; $('#bKing').classList.toggle('on', ui.pick === 'king');
     preview();
   }
+  const no = cannotSuper(game), bs = $('#bSuper');
+  bs.style.setProperty('--fill', Math.min(100, (pl.super.gold / CFG.SUPER.price) * 100) + '%'); bs.classList.toggle('ready', ui.human && !no); bs.classList.toggle('on', !!SUPERS[a.ammo] || ui.pick === 'laser'); bs.firstChild.textContent = no ? 'Super' : 'Bereit!';
   if (!$('#market').hidden) drawMarket();
 }
+function drawFund(e, p) { const full = p.super.gold >= CFG.SUPER.price; e.hidden = !!game.rules.lock.super || !!ui.yard; e.classList.toggle('full', full); e.firstChild.style.width = Math.min(100, (p.super.gold / CFG.SUPER.price) * 100) + '%'; }
+// Konto und Waffenwahl im Markt.
+function drawSuper() {
+  const pl = me(), foe = game.players[1 - game.turn], P = CFG.SUPER.price, no = cannotPay(game), can = cannotSuper(game), most = maxPay(game);
+  $('#uText').textContent = `Dein Konto: ${pl.super.gold} von ${P}`; $('#eText').textContent = `${foe.name}: ${foe.super.gold} von ${P}`;
+  for (const [id, p] of [['#uBar', pl], ['#eBar', foe]]) { $(id).style.width = Math.min(100, (p.super.gold / P) * 100) + '%'; $(id).parentNode.classList.toggle('full', p.super.gold >= P); }
+  $('#payInfo').textContent = can === '' ? 'Wähle deine Waffe. Danach hast du noch einen Schuss.' : no === 'Voll geladen' ? 'Voll geladen. ' + can : no || `Diese Runde noch bis zu ${CFG.SUPER.cap - pl.super.paid} Gold`;
+  for (const b of $$('[data-pay]')) { const n = Number(b.dataset.pay); b.disabled = !most || (n < 9999 && most < n); }
+  for (const b of $$('[data-super]')) b.disabled = !!can;
+}
+function chooseSuper(k) {
+  if (!canAct() || cannotSuper(game)) return;
+  if (k !== 'laser' && !me().cannons.length) { play('no'); toast('Dafür brauchst du eine Kanone.'); return; }
+  $('#market').hidden = true; play('charged');
+  if (k === 'laser') { ui.pick = 'laser'; toast('Welchen Block soll der Laser treffen? Tippe auf die gegnerische Burg.'); } else { aim().ammo = k; toast(SUPERS[k].name + ' geladen. Zielen und Feuer!'); }
+  refresh();
+}
+function openSuper() { if (!canAct()) return; if ($('#market').hidden) toggleMarket(true); showShelf('super'); }
 function preview() {
   const a = aim(), pl = me();
-  ui.preview = canAct() && pl.cannons.length ? trace(game, { player: game.turn, ...a, wind: pl.vane ? game.wind : 0, maxTime: CFG.SCOPE[pl.scope ? 1 : 0], every: 6 }).points : null;
+  ui.preview = canAct() && pl.cannons.length ? trace(game, { player: game.turn, ...a, wind: pl.vane ? game.wind : 0, maxTime: CFG.SCOPE[pl.scope || SUPERS[a.ammo] ? 1 : 0], every: 6 }).points : null;
 }
 
-const SHELVES = { rear: 'Nur hinten, jeder Bau einmal', space: 'Frei im All aufstellen' };
+const SHELVES = { rear: 'Nur hinten, jeder Bau einmal', space: 'Frei im All aufstellen', super: 'Einzahlen, bis das Konto voll ist' };
 const shelfOf = (k) => (ITEMS[k].rear ? 'rear' : ITEMS[k].space ? 'space' : 'goods');
 const ICONS = Object.fromEntries(['cannon', 'derrick', 'satellite', 'mill', 'gen', 'bunker', 'dome', 'anchor', 'tower'].map((k) => [k, k]));
 function showShelf(name) {
   if (ui.yard && name === 'space') name = 'goods';
-  $('[data-shelf=space]').hidden = ui.yard;
-  for (const b of $$('[data-shelf]')) b.classList.toggle('on', b.dataset.shelf === name); for (const b of $$('#goods button')) b.hidden = shelfOf(b.dataset.item) !== name || (ui.yard && b.dataset.item === 'repair'); $('#shelfInfo').textContent = SHELVES[name] || ''; }
+  const edit = !!game?.edit; $('#market h2').textContent = edit ? 'Bauten' : 'Markt'; $('[data-shelf=goods]').textContent = edit ? 'Ausrüstung' : 'Waren';
+  $('[data-shelf=space]').hidden = $('[data-shelf=super]').hidden = !!ui.yard;
+  $('#goods').hidden = name === 'super'; $('#tax').hidden = name === 'super' || edit; $('#superBox').hidden = name !== 'super';
+  for (const b of $$('[data-shelf]')) b.classList.toggle('on', b.dataset.shelf === name); for (const b of $$('#goods button')) b.hidden = shelfOf(b.dataset.item) !== name || (ui.yard && b.dataset.item === 'repair') || (edit && name === 'goods' && !EDIT.SHOP.includes(b.dataset.item)); $('#shelfInfo').textContent = SHELVES[name] || ''; }
 function buildMarket() {
   for (const k in ITEMS) {
     const b = document.createElement('button'); b.dataset.item = k;
@@ -2787,12 +3706,20 @@ function buildMarket() {
     b.onclick = () => purchase(k);
     $('#goods').append(b);
   }
+  for (const k in SUPERS) {
+    const b = document.createElement('button'); b.dataset.super = k;
+    b.innerHTML = `<img alt="" src="${ASSETS['i_' + k]}"><b></b><small></small><em></em>`;
+    b.querySelector('b').textContent = SUPERS[k].name; b.querySelector('small').textContent = SUPERS[k].info; b.querySelector('em').textContent = SUPERS[k].hint;
+    b.onclick = () => chooseSuper(k); $('#arms').append(b);
+  }
+  for (const b of $$('[data-pay]')) b.onclick = () => { if (!canAct()) return; const was = me().super.gold, n = paySuper(game, b.dataset.pay); play(!n ? 'no' : was + n >= CFG.SUPER.price ? 'charged' : 'b_super'); refresh(); };
   for (const b of $$('[data-shelf]')) b.onclick = () => { play('click'); showShelf(b.dataset.shelf); };
   showShelf('goods');
 }
 function drawMarket() {
   const pl = me();
   $('#mGold').textContent = pl.gold + ' Gold';
+  if (!ui.yard) drawSuper();
   $('#mNote').textContent = game.ship ? 'Handelsschiff: 30 % Rabatt' : '';
   $('#taxR').value = pl.tax; $('#oTax').textContent = pl.tax + ' %';
   const d = peopleChange(pl);
@@ -2800,7 +3727,7 @@ function drawMarket() {
   for (const b of $$('#goods button')) {
     const k = b.dataset.item, no = cannotBuy(game, k), have = k in pl.ammo ? pl.ammo[k] : k === 'powder' ? pl.powder : null;
     b.disabled = !!no; b.querySelector('em').textContent = price(game, k);
-    b.querySelector('small').textContent = no || (have === null ? ITEMS[k].info : `${ITEMS[k].info.replace('10 Einheiten', '10 Stück')} (${have})`);
+    b.querySelector('small').textContent = no || (game.edit && k === 'cannon' ? 'Am Planeten' : have === null ? ITEMS[k].info : `${ITEMS[k].info.replace('10 Einheiten', '10 Stück')} (${have})`);
   }
 }
 function purchase(k) {
@@ -2816,7 +3743,7 @@ function purchase(k) {
   if (k === 'derrick' || k === 'cannon' || ITEMS[k].rear) {
     if (cannotBuy(game, k)) return;
     ui.pick = 'slot'; ui.pickItem = k; $('#market').hidden = true;
-    toast(ITEMS[k].rear ? 'Wohin damit? Drei Plätze auf der Rückseite.' : k === 'derrick' ? 'Wohin? Vorne mehr Gold, hinten mehr Schutz.' : 'Wohin mit der Kanone? Burg oder Planet.'); return;
+    toast(ITEMS[k].rear ? 'Wohin damit? Drei Plätze auf der Rückseite.' : k === 'derrick' ? 'Wohin? Vorne mehr Gold, hinten mehr Schutz.' : game.edit ? 'Wohin am Planeten? Auf die Mauer kommt sie mit dem Werkzeug Kanone.' : 'Wohin mit der Kanone? Burg oder Planet.'); return;
   }
   const res = buy(game, k);
   play(res.ok ? 'b_' + k : 'no');
@@ -2837,8 +3764,8 @@ function tryFire() {
   const pl = me(), a = aim();
   if (!pl.cannons.length) { skipTurn(game); toast('Dein Volk schmiedet eine Notkanone.'); endTurn(); return; }
   // Alles ausgegeben und nichts zum Schießen: Das Volk hilft auch mitten im Zug.
-  if ((!Object.values(pl.ammo).some(Boolean) || pl.powder < CFG.MIN_POWER) && emergencyAmmo(game)) { toast(pl.note); fixAim(); refresh(); return; }
-  if (!pl.ammo[a.ammo]) { play('no'); toast('Keine Kugel mehr. Ab zum Markt!'); return; }
+  if (((!SUPERS[a.ammo] && !Object.values(pl.ammo).some(Boolean)) || pl.powder < CFG.MIN_POWER) && emergencyAmmo(game)) { toast(pl.note); fixAim(); refresh(); return; }
+  if (!SUPERS[a.ammo] && !pl.ammo[a.ammo]) { play('no'); toast('Keine Kugel mehr. Ab zum Markt!'); return; }
   if (pl.powder < Math.ceil(a.power)) { play('no'); toast('Zu wenig Pulver. Kaufe nach oder nimm weniger.'); return; }
   shoot();
 }
@@ -2858,7 +3785,7 @@ function toggleKing() {
 }
 function setPause(on) {
   if (demo || ui.yard || !$('#result').hidden) return;
-  $('#pMenu').textContent = ui.camp ? 'Aufgeben (30 % Gold weg)' : 'Partie beenden';
+  $('#pMenu').textContent = ui.camp ? (camp.siege ? 'Aufgeben (Lauf endet)' : 'Aufgeben (30 % Gold weg)') : 'Partie beenden';
   ui.paused = on; holdSound(on); $('#paused').hidden = !on; if (!on) $('#help').hidden = true; refresh();
 }
 const toWorld = (e) => {
@@ -2894,7 +3821,9 @@ function moveCam(dt) {
   const c = ui.cam, hit = ui.slow > 0 && game.players.findIndex((p) => p.kingHit), k = 1 - Math.exp(-dt * 7);
   if (!ui.pick) ui.freePick = null;
   let { x, y, z } = ui.view;
-  if (hit !== false && hit >= 0) { z = 2.2; ({ x, y } = kingPos(game, hit)); } else if ((ui.pick === 'slot' || ui.pick === 'king') && ui.freePick !== ui.pick) { z = 1.7; x = game.planets[game.turn].x; y = CFG.PLANET.y - 60; }
+  // Superwaffen zeigt die Kamera kurz aus der Nähe.
+  if (ui.look && (ui.look.left -= dt) <= 0) ui.look = null;
+  if (hit !== false && hit >= 0) { z = 2.2; ({ x, y } = kingPos(game, hit)); } else if ((ui.pick === 'slot' || ui.pick === 'king') && ui.freePick !== ui.pick) { z = 1.7; x = game.planets[game.turn].x; y = CFG.PLANET.y - 60; } else if (ui.pick === 'laser' && ui.freePick !== 'laser') { z = 1.5; x = game.planets[1 - game.turn].x; y = CFG.GROUND - 40; } else if (ui.look) { ({ x, y } = ui.look); z = Math.max(z, ui.look.z); }
   c.z += (z - c.z) * k; c.x += (x - c.x) * k; c.y += (y - c.y) * k;
   if (Math.abs(c.z - z) < 0.004) c.z = z;
   clampCam(c);
@@ -2977,6 +3906,11 @@ function press(e) {
     else { play('no'); toast('Hier ist kein Platz.'); }
     return;
   }
+  if (ui.pick === 'laser') {
+    const b = laserTarget(game, pt);
+    if (b) shootLaser(b.col, b.row); else { ui.pick = null; toast('Laser abgebrochen, dein Konto bleibt voll.'); refresh(); }
+    return;
+  }
   if (ui.pick === 'plate') {
     if (plateSpotOk(game, pt.x, pt.y)) { const ok = buy(game, 'plate', { x: Math.round(pt.x), y: Math.round(pt.y) }).ok; play(ok ? 'b_plate' : 'no'); ui.pick = null; refresh(); }
     else { play('no'); toast('Hier ist kein Platz. Mehr Abstand halten!'); }
@@ -3017,22 +3951,25 @@ $('#bFire').onclick = (e) => { e.currentTarget.blur(); tryFire(); };
 $('#bMarket').onclick = () => toggleMarket(true);
 $('#mClose').onclick = () => toggleMarket(false);
 $('#bKing').onclick = toggleKing;
+$('#bSuper').onclick = openSuper;
 $('#taxR').oninput = (e) => { if (canAct()) { setTax(game, e.target.value); drawMarket(); } };
 $('#pause').onclick = () => setPause(true);
 $('#pGo').onclick = () => setPause(false);
 $('#pHelp').onclick = () => { $('#help').hidden = false; };
 $('#pMenu').onclick = () => (ui.camp ? surrender() : toMenu());
 $('#hClose').onclick = () => { $('#help').hidden = true; };
-$('#rAgain').onclick = () => (ui.camp ? campNext() : startMatch({ duo: ui.duo, level: ui.level, starter: 1 - game.starter }));
+$('#rAgain').onclick = () => (ui.camp ? campNext() : startMatch({ duo: ui.duo, level: ui.level, plans: ui.plans, starter: 1 - game.starter }));
 $('#rMenu').onclick = toMenu;
 for (const b of $$('[data-go]')) b.onclick = () => {
   unlockSound(); play('click'); const go = b.dataset.go;
-  if (go === 'solo' || go === 'back') { $('#mMain').hidden = go === 'solo'; $('#mLevel').hidden = go !== 'solo'; }
+  if (go === 'solo' || go === 'back') { $('#mMain').hidden = go === 'solo'; $('#mLevel').hidden = go !== 'solo'; $('#sub').textContent = SUB; }
   if (go === 'camp') openCampaign();
-  if (go === 'duo') startMatch({ duo: true });
+  if (go === 'siege') openSiege();
+  if (go === 'duo') chooseFor({ duo: true });
+  if (go === 'forge') openForge();
   if (go === 'help') $('#help').hidden = false;
 };
-for (const b of $$('[data-level]')) b.onclick = () => { unlockSound(); startMatch({ duo: false, level: Number(b.dataset.level), starter: 0 }); };
+for (const b of $$('[data-level]')) b.onclick = () => { unlockSound(); chooseFor({ duo: false, level: Number(b.dataset.level), starter: 0 }); };
 function showOpts() { for (const b of $$('[data-opt]')) b.textContent = b.dataset.opt === 'sound' ? 'Ton: ' + (ui.sound ? 'an' : 'aus') : b.dataset.opt === 'music' ? 'Musik: ' + (ui.music ? 'an' : 'aus') : 'Wackeln: ' + (ui.shakeOn ? 'an' : 'aus'); }
 for (const b of $$('[data-opt]')) b.onclick = () => {
   unlockSound();
@@ -3045,20 +3982,21 @@ window.addEventListener('keydown', (e) => {
   if (k === 'Escape') {
     if (!$('#help').hidden) $('#help').hidden = true;
     else if (!$('#market').hidden) toggleMarket(false);
-    else if (ui.pick) { ui.pick = null; refresh(); } else if (ui.yard && !demo) toMap(); else if (!demo) setPause(!ui.paused);
+    else if (ui.pick) { ui.pick = null; refresh(); } else if (ui.yard && !demo) leaveYard(); else if (!demo) setPause(!ui.paused);
     return;
   }
   if (k === ' ' && ui.shot && ui.human && !ui.paused) { e.preventDefault(); const b = ui.shot.balls[0]; if (b && !e.repeat) boost(b.x + b.vx, b.y + b.vy); return; }
   if (!canAct()) return;
   if (k === 'm' || k === 'M') { toggleMarket(); return; }
   if (!$('#market').hidden) return;
-  if (ui.yard) { if (k === 'k' || k === 'K') toggleKing(); else if ('123456'.includes(k)) setTool(['S', 'T', 'M', 'K', 'fix', 'del'][k - 1]); return; }
+  if (ui.yard) { if (k === 'k' || k === 'K') toggleKing(); else if ('123456789'.includes(k)) { const t = $$('[data-tool]').filter((b) => b.offsetParent)[k - 1]; if (t) setTool(t.dataset.tool); } else if ((k === 'z' || k === 'Z') && game.edit) undo(); return; }
   const a = aim(), fine = e.shiftKey ? 5 : 1;
   if (k === ' ') { e.preventDefault(); if (!e.repeat) tryFire(); } else if (k === 'ArrowLeft' || k === 'ArrowRight') {
     e.preventDefault(); changeAim({ angle: a.angle + ((k === 'ArrowLeft') === (game.turn === 0) ? 0.5 : -0.5) * fine });
   } else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); changeAim({ power: a.power + (k === 'ArrowUp' ? 0.1 : -0.1) * fine }); }
   else if (k === 'c' || k === 'C') { a.cannon = (a.cannon + 1) % Math.max(1, me().cannons.length); refresh(); }
   else if (k === 'k' || k === 'K') toggleKing();
+  else if (k === 's' || k === 'S') openSuper();
   else if ('1234'.includes(k)) { const w = ['stone', 'split', 'drill', 'steer'][k - 1]; if (me().ammo[w]) { a.ammo = w; refresh(); } }
 });
 // Leertaste auf einem fokussierten Knopf soll nicht doppelt auslösen.
@@ -3068,7 +4006,7 @@ window.addEventListener('keyup', (e) => { if (e.key === ' ' && game && !demo && 
 function frame(now) {
   requestAnimationFrame(frame);
   const real = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-  if (demo) { drawTitle(now / 1000); return; }
+  if (demo) { drawTitle(now / 1000); if (!$('#map').hidden && starMap) { starMap.fly = Math.min(1, (now - starMap.start) / 2600); drawStarMap($('#route'), starMap, now / 1000); } return; }
   if (!ui.paused) update(real);
   draw(vg, game, ui, clock);
 }
@@ -3081,7 +4019,9 @@ function update(real) {
   stepFx(dt, game);
   if (ui.bubble && clock > ui.bubble.until) ui.bubble = null;
   if (ui.shot) {
-    acc += dt * 2.6;
+    // Strahl und Zünder laufen langsamer, damit man sie auskosten kann.
+    acc += dt * (ui.shot.balls.some((b) => b.ammo === 'beam' || b.ammo === 'fuse') ? 1.1 : 2.6);
+    for (const b of ui.shot.balls) if (SUPERS[b.ammo] || b.ammo === 'beam' || b.ammo === 'fuse') superTrail(b, game.bodies.find((o) => o.kind === 'laser' && o.owner === b.owner), dt);
     while (acc >= CFG.DT && !ui.shot.done) {
       acc -= CFG.DT;
       const b = ui.shot.balls[0];
@@ -3093,19 +4033,40 @@ function update(real) {
     if (ui.shot.balls.some((b) => b.ammo === 'meteor')) for (const b of ui.shot.balls) if (Math.random() < 0.5) addBits(1, b.x, b.y - 8, { speed: 10, vy: -20, g: 0, life: 0.6, size: 3, colors: ['#ff9a3c', '#ffd35a', '#74707d'] });
     if (ui.shot.done) { acc = 0; shotDone(); }
   }
+  if (ui.shot) for (const b of ui.shot.balls) {
+    const o = b.ammo === 'beam' && game.bodies.find((q) => q.kind === 'laser' && q.owner === b.owner);
+    if (o) ui.look = b.t < 0.75 ? { x: o.x, y: o.y + 60, z: 1.5, left: 0.6 } : { x: o.tx + (o.x - o.tx) * 0.12, y: o.ty, z: 1.6, left: 1 };
+    if (b.ammo === 'fuse' && !b.fired) ui.look = { x: b.x, y: b.y - 30, z: 1.7, left: 0.6 };
+  }
+  const lead = ui.shot?.balls[0], goal = lead && game?.planets[1 - ui.shot.owner];
+  flySound(lead, lead ? (lead.x - CFG.W / 2) / (CFG.W / 2) : 0, goal ? Math.max(0, Math.min(1, 1 - (Math.hypot(lead.x - goal.x, lead.y - goal.y) - CFG.PLANET.r) / 800)) : 0);
   const due = waits.filter((w) => clock >= w.at); waits = waits.filter((w) => clock < w.at);
   for (const w of due) if (w.match === match) w.go();
+}
+// Flugbahn auf der Startseite, von Himmelskörper zu Himmelskörper.
+const TRACK = [[-60, 236], [70, 188], [181, 226], [318, 196], [460, 226], [570, 172], [700, 214]];
+function trackY(x) {
+  const i = Math.max(1, TRACK.findIndex((p) => p[0] >= x)), [a, b] = TRACK[i - 1], [c, d] = TRACK[i], k = (1 - Math.cos((Math.PI * (x - a)) / (c - a))) / 2;
+  return b + (d - b) * k;
 }
 function drawTitle(t) {
   if (view.width !== 640) setRes(640, 360);
   vg.drawImage(skyLayer, 0, 0);
-  vg.drawImage(titleLayer, 0, 40, 205, 248, 0, 100, 205, 248);
-  vg.drawImage(titleLayer, 307, 40, 205, 248, 435, 100, 205, 248);
-  drawSprite(vg, IMG.cow, ((t * 14) % 760) - 60, 118 + Math.sin(t) * 5, false, Math.sin(t * 0.6) * 0.5);
+  if ($('#mMain').hidden) {
+    vg.drawImage(titleLayer, 0, 40, 205, 248, 0, 100, 205, 248);
+    vg.drawImage(titleLayer, 307, 40, 205, 248, 435, 100, 205, 248);
+    drawSprite(vg, IMG.cow, ((t * 14) % 760) - 60, 118 + Math.sin(t) * 5, false, Math.sin(t * 0.6) * 0.5);
+    return;
+  }
+  vg.fillStyle = '#8478c4'; for (let x = 4; x < 640; x += 9) vg.fillRect(x, Math.round(trackY(x)), 2, 2);
+  // Die Kuh folgt der Bahn und taucht hinter jedem Himmelskörper durch.
+  const x = ((t * 16 + 40) % 740) - 50;
+  drawSprite(vg, IMG.cow, x, trackY(x) - 6 + Math.sin(t * 1.3) * 3, false, (trackY(x + 8) - trackY(x - 8)) / 16 + Math.sin(t * 0.7) * 0.25);
 }
 function fit() {
   const u = Math.min(innerWidth / 640, innerHeight / 360);
   const st = $('#stage'); st.style.setProperty('--u', u + 'px'); st.style.setProperty('--mx', Math.max(0, (innerWidth - 640 * u) / 2) + 'px');
+  st.classList.toggle('wide', innerWidth / u > 730);
   st.classList.toggle('compact', u < 2 && matchMedia('(pointer:coarse)').matches); sharpen();
 }
 addEventListener('resize', fit); fit();
@@ -3124,9 +4085,9 @@ function appSetup() {
     const arm = () => { if (history.state !== 1) history.pushState(1, ''); };
     addEventListener('click', arm, true);
     addEventListener('popstate', () => {
-      if (demo && $('#map').hidden && $('#help').hidden) return;
+      if (demo && ['#map', '#help', '#forge', '#choose'].every((q) => $(q).hidden)) return;
       arm();
-      if (!$('#help').hidden) $('#help').hidden = true; else if (!$('#radio').hidden) return; else if (!demo && !$('#market').hidden) toggleMarket(false); else if (demo) toMenu(); else if (ui.yard) toMap(); else setPause(!ui.paused);
+      if (!$('#help').hidden) $('#help').hidden = true; else if (!$('#radio').hidden) return; else if (!demo && !$('#market').hidden) toggleMarket(false); else if (demo) toMenu(); else if (ui.yard) leaveYard(); else setPause(!ui.paused);
     });
     return;
   }
@@ -3138,10 +4099,10 @@ function appSetup() {
 }
 
 (async () => {
-  setMuted(!ui.sound); setMusic(ui.music); showOpts(); buildMarket();
-  await loadArt(); prepareLayers();
+  setMuted(!ui.sound); setMusic(ui.music); showOpts();
+  await loadArt(); prepareLayers(); for (const i of $$('[data-art]')) i.src = menuArt(i.dataset.art); buildMarket(); showSiege();
   try { await document.fonts.load('10px Ballermond'); } catch { /* Ersatzschrift reicht */ }
-  if (new URLSearchParams(location.search).has('test')) window.__spiel = { get game() { return game; }, get camp() { return camp; }, set camp(c) { camp = c; saveCamp(); }, openCampaign, toMap, campFight, measure, soundNames, shopping, reveal, music, ui, startMatch, changeAim, tryFire, refresh, tick(n) { for (let i = 0; i < n; i++) update(1 / 60); }, draw() { draw(vg, game, ui, clock); } };
+  if (new URLSearchParams(location.search).has('test')) window.__spiel = { flying, unlockSound, forge, choice, get game() { return game; }, get camp() { return camp; }, set camp(c) { camp = c; if (!c.siege) story = c; saveCamp(); }, siege, openSiege, showSiege, get starMap() { return starMap; }, openCampaign, toMap, campFight, measure, soundNames, shopping, reveal, music, ui, startMatch, changeAim, tryFire, refresh, tick(n) { for (let i = 0; i < n; i++) update(1 / 60); }, draw() { draw(vg, game, ui, clock); } };
   requestAnimationFrame(frame); appSetup();
   // Browser erlauben Ton erst nach der ersten Berührung.
   music('map');

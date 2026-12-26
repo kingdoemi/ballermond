@@ -1,6 +1,6 @@
 // Hält das ganze Spiel auf dem Gerät, damit es ohne Internet startet.
 // VERSION setzt der Bau ein. Ändert sie sich, lädt das Gerät im Hintergrund alles neu, ab dem nächsten Start gilt der neue Stand.
-const NAME = 'ballermond-0b8d5a222478';
+const NAME = 'ballermond-58ff6a07a424';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(NAME);
